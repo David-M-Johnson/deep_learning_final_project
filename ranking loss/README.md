@@ -163,3 +163,11 @@ Windows users should replace `../.venv/bin/python` with
 | `results.csv` | Exact matched seed-0 validation/test metrics and run durations. |
 | `epoch_metrics.csv` | Both runs' per-epoch MSE, ranking term, diagnostic validation metrics and times. |
 | `runs/` (ignored) | Smoke/full logs, manifests, histories, checkpoints and generated results. |
+
+## Five-seed campaign
+
+The root `run_five_seed_controls.py` launches fresh width-256, weight-0.1 ranking
+runs for seeds 0–4 and five width-256 random-100 controls. It reuses this runner's
+objective, preprocessing, MSE stopping and evaluator. Seed 0 is rerun and counted
+once in the new campaign. See the root README for commands and generated output
+inventory. Existing published seed-0 results remain historical results.

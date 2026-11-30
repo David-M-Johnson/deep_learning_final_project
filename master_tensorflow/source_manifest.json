@@ -1,0 +1,29 @@
+{
+  "upstream_revision": "de8f58557096abde4216a701b35fc4368158d111",
+  "files": {
+    "reference_master.py": {
+      "source": "milestone_work/verified_reproduction/vendor/master.py",
+      "source_sha256": "e5e798952c9636c8c43fc91cff51a6dbbebc009b99d16a1ae090be32d0744fe4",
+      "destination_sha256": "e5e798952c9636c8c43fc91cff51a6dbbebc009b99d16a1ae090be32d0744fe4",
+      "adapted": false
+    },
+    "base_model.py": {
+      "source": "milestone_work/verified_reproduction/vendor/base_model.py",
+      "source_sha256": "116322431b83194234390a5929cd98883afb8fac2b1eaffb3d01556b9f5d691a",
+      "destination_sha256": "116322431b83194234390a5929cd98883afb8fac2b1eaffb3d01556b9f5d691a",
+      "adapted": false
+    },
+    "LICENSE": {
+      "source": "milestone_work/verified_reproduction/vendor/LICENSE",
+      "source_sha256": "092708495d13ce475c76f1a25b52f3aa15ae0bae490a245eb2378d0d543ab736",
+      "destination_sha256": "092708495d13ce475c76f1a25b52f3aa15ae0bae490a245eb2378d0d543ab736",
+      "adapted": false
+    },
+    "data.py": {
+      "source": "milestone_work/verified_reproduction/train.py",
+      "source_sha256": "a7bf1a0297982b082853c05bacdc15906d41e2a89cf20fc5d2c7e1846f634c26",
+      "destination_sha256": "e74406345cf7b99bcfcf86c4fa961a6ed7b6880e31acedd32bf4895a56fc172f",
+      "adapted": true
+    }
+  }
+}

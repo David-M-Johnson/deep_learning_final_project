@@ -1,0 +1,43 @@
+{
+  "font": "cmr10",
+  "font_file": "cmr10.ttf",
+  "raster_dpi": 400,
+  "axes": "Validation RankIC; higher indicates stronger daily cross-sectional ranking correlation.",
+  "sources": {
+    "chinese_validation_summary": {
+      "path": "data/chinese_validation_comparison.json",
+      "sha256": "3c75ef71b453380157dad25b49152dcee16f5b10bb4638d28df759d9e2685a52",
+      "width": 128,
+      "selection": "best validation IC",
+      "n_seeds": 3,
+      "rankic_values": [
+        0.11735895731152243,
+        0.11612296771250355,
+        0.10443411023466916
+      ],
+      "dates": 54,
+      "period": "Q2 2020",
+      "market": "CSI 300"
+    },
+    "sp500_development_summary": {
+      "path": "data/sp500_development_summary.json",
+      "sha256": "1aa69049e501424d75916f3258b6ed6ff49c7f5e0642c4a2ba8ae70380780645",
+      "candidate": "dense MASTER",
+      "folds": [
+        "2020",
+        "2021",
+        "2022"
+      ],
+      "completed_seeds_per_fold": 2,
+      "fold_mean_rankic": [
+        -0.0020155673122522312,
+        0.007718831697153128,
+        0.018381754452743947
+      ],
+      "equal_fold_mean": 0.00802833961254828,
+      "fold_mean_population_std": 0.008330047225094861,
+      "market": "S&P 500"
+    }
+  },
+  "limits": "Descriptive cross-study validation comparison, not a matched experiment. Chinese is three seed scores on Q2 2020; S&P is an equal-fold mean of 2020\u20132022 development results with two completed seeds per fold. Different universes, folds, data pipelines, and aggregation. Error bars are not shown; seed points and S&P fold means are individual observations."
+}

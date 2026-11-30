@@ -1,0 +1,901 @@
+{
+  "decision": "development_incomplete",
+  "selected_candidate": null,
+  "complete": false,
+  "candidates": {
+    "ridge": {
+      "complete": true,
+      "complete_seeds": [
+        0
+      ],
+      "expected_seeds": [
+        0
+      ],
+      "completed_trials": 3,
+      "required_trials": 3,
+      "fold_rankics": {
+        "2020": 0.005200703994576178,
+        "2021": 0.010027200729762995,
+        "2022": 0.0054365819192044584
+      },
+      "seed_pooled_rankics": {
+        "0": 0.0068878438907296205
+      },
+      "mean_rankic": 0.006888162214514544,
+      "seed_metrics": {
+        "IC": {
+          "mean": 0.009006317557238491,
+          "population_std": 0.0
+        },
+        "RankIC": {
+          "mean": 0.006888162214514541,
+          "population_std": 0.0
+        },
+        "ICIR": {
+          "mean": 0.06447347905813693,
+          "population_std": 0.0
+        },
+        "RankICIR": {
+          "mean": 0.05185756112843373,
+          "population_std": 0.0
+        }
+      },
+      "gates": {
+        "mean_rankic": false,
+        "positive_folds": true
+      },
+      "eligible": false
+    },
+    "trees": {
+      "complete": true,
+      "complete_seeds": [
+        0
+      ],
+      "expected_seeds": [
+        0
+      ],
+      "completed_trials": 3,
+      "required_trials": 3,
+      "fold_rankics": {
+        "2020": 0.005934526522325821,
+        "2021": -0.00019410696387341182,
+        "2022": 0.012113221691713512
+      },
+      "seed_pooled_rankics": {
+        "0": 0.005942875429988656
+      },
+      "mean_rankic": 0.005951213750055306,
+      "seed_metrics": {
+        "IC": {
+          "mean": 0.004016947671232497,
+          "population_std": 0.0
+        },
+        "RankIC": {
+          "mean": 0.005951213750055309,
+          "population_std": 0.0
+        },
+        "ICIR": {
+          "mean": 0.027966859366101965,
+          "population_std": 0.0
+        },
+        "RankICIR": {
+          "mean": 0.03828849685675905,
+          "population_std": 0.0
+        }
+      },
+      "gates": {
+        "mean_rankic": false,
+        "positive_folds": true
+      },
+      "eligible": false
+    },
+    "temporal": {
+      "complete": false,
+      "complete_seeds": [
+        0,
+        1
+      ],
+      "expected_seeds": [
+        0,
+        1,
+        2
+      ],
+      "completed_trials": 6,
+      "required_trials": 9,
+      "fold_rankics": {
+        "2020": -0.002141083548958593,
+        "2021": 0.0065773102389446725,
+        "2022": -0.005433405241990941
+      },
+      "seed_pooled_rankics": {
+        "0": 0.008079971241243463,
+        "1": -0.008735870784164296
+      },
+      "mean_rankic": -0.0003323928506682872,
+      "seed_metrics": {
+        "IC": {
+          "mean": -0.0005247382257572413,
+          "population_std": 0.008453627904070105
+        },
+        "RankIC": {
+          "mean": -0.00033239285066828834,
+          "population_std": 0.008398623762901517
+        },
+        "ICIR": {
+          "mean": -0.009476374960434276,
+          "population_std": 0.06675446308964464
+        },
+        "RankICIR": {
+          "mean": -0.007579164812777282,
+          "population_std": 0.06461231014256522
+        }
+      },
+      "gates": {
+        "mean_rankic": false,
+        "positive_folds": false,
+        "positive_seeds": false,
+        "ridge_advantage": false,
+        "ridge_fold_wins": false
+      },
+      "eligible": false
+    },
+    "dense": {
+      "complete": false,
+      "complete_seeds": [
+        0,
+        1
+      ],
+      "expected_seeds": [
+        0,
+        1,
+        2
+      ],
+      "completed_trials": 6,
+      "required_trials": 9,
+      "fold_rankics": {
+        "2020": -0.006878156636443205,
+        "2021": 0.008231592127986414,
+        "2022": -0.002851206033155253
+      },
+      "seed_pooled_rankics": {
+        "0": 0.011030785956900095,
+        "1": -0.012040168613800131
+      },
+      "mean_rankic": -0.0004992568472040147,
+      "seed_metrics": {
+        "IC": {
+          "mean": -0.0005998804422285547,
+          "population_std": 0.011847933304432172
+        },
+        "RankIC": {
+          "mean": -0.0004992568472040161,
+          "population_std": 0.011528476790637076
+        },
+        "ICIR": {
+          "mean": -0.013192676541270279,
+          "population_std": 0.09028933050082483
+        },
+        "RankICIR": {
+          "mean": -0.0128369272452942,
+          "population_std": 0.08616394636075798
+        }
+      },
+      "gates": {
+        "mean_rankic": false,
+        "positive_folds": false,
+        "positive_seeds": false,
+        "ridge_advantage": false,
+        "ridge_fold_wins": false
+      },
+      "eligible": false
+    }
+  },
+  "rows": [
+    {
+      "candidate": "ridge",
+      "fold": "2020",
+      "seed": 0,
+      "selected_epoch": null,
+      "epochs": 0,
+      "dates": 248,
+      "observed_labels": 109034,
+      "stock_dates": 109038,
+      "valid": {
+        "dates": 247,
+        "IC": 0.0037809658418094623,
+        "ICIR": 0.031859962787969265,
+        "IC_valid_dates": 247,
+        "RankIC": -0.0036836168500917646,
+        "RankICIR": -0.027741686749618293,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 248,
+        "IC": 0.010379387922398528,
+        "ICIR": 0.07054205407567081,
+        "IC_valid_dates": 248,
+        "RankIC": 0.005200703994576174,
+        "RankICIR": 0.03738732188827588,
+        "RankIC_valid_dates": 248
+      },
+      "output": "runs/yahoo/us-development-20261125/ridge-2020-seed0"
+    },
+    {
+      "candidate": "trees",
+      "fold": "2020",
+      "seed": 0,
+      "selected_epoch": null,
+      "epochs": 0,
+      "dates": 248,
+      "observed_labels": 109034,
+      "stock_dates": 109038,
+      "valid": {
+        "dates": 247,
+        "IC": -0.02357701946275724,
+        "ICIR": -0.14992251633547923,
+        "IC_valid_dates": 247,
+        "RankIC": -0.01936578207261982,
+        "RankICIR": -0.1112735571738306,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 248,
+        "IC": 0.0055812397638301614,
+        "ICIR": 0.03363718907333007,
+        "IC_valid_dates": 248,
+        "RankIC": 0.005934526522325821,
+        "RankICIR": 0.03465146511591549,
+        "RankIC_valid_dates": 248
+      },
+      "output": "runs/yahoo/us-development-20261125/trees-2020-seed0"
+    },
+    {
+      "candidate": "ridge",
+      "fold": "2021",
+      "seed": 0,
+      "selected_epoch": null,
+      "epochs": 0,
+      "dates": 247,
+      "observed_labels": 111229,
+      "stock_dates": 111229,
+      "valid": {
+        "dates": 248,
+        "IC": -0.00036236194910166386,
+        "ICIR": -0.0023541657930155994,
+        "IC_valid_dates": 248,
+        "RankIC": 0.0025768184806673504,
+        "RankICIR": 0.015850377165561227,
+        "RankIC_valid_dates": 248
+      },
+      "development": {
+        "dates": 247,
+        "IC": 0.010795855686485079,
+        "ICIR": 0.08177068897353748,
+        "IC_valid_dates": 247,
+        "RankIC": 0.010027200729762997,
+        "RankICIR": 0.08174041727360006,
+        "RankIC_valid_dates": 247
+      },
+      "output": "runs/yahoo/us-development-20261125/ridge-2021-seed0"
+    },
+    {
+      "candidate": "trees",
+      "fold": "2021",
+      "seed": 0,
+      "selected_epoch": null,
+      "epochs": 0,
+      "dates": 247,
+      "observed_labels": 111229,
+      "stock_dates": 111229,
+      "valid": {
+        "dates": 248,
+        "IC": -0.010246732114618058,
+        "ICIR": -0.05236877993521331,
+        "IC_valid_dates": 248,
+        "RankIC": -0.012207715283027597,
+        "RankICIR": -0.06190917507435325,
+        "RankIC_valid_dates": 248
+      },
+      "development": {
+        "dates": 247,
+        "IC": -0.008805064720543203,
+        "ICIR": -0.05501516625778098,
+        "IC_valid_dates": 247,
+        "RankIC": -0.00019410696387340464,
+        "RankICIR": -0.0012360535133999144,
+        "RankIC_valid_dates": 247
+      },
+      "output": "runs/yahoo/us-development-20261125/trees-2021-seed0"
+    },
+    {
+      "candidate": "ridge",
+      "fold": "2022",
+      "seed": 0,
+      "selected_epoch": null,
+      "epochs": 0,
+      "dates": 246,
+      "observed_labels": 113476,
+      "stock_dates": 113476,
+      "valid": {
+        "dates": 247,
+        "IC": 0.017636587410350617,
+        "ICIR": 0.12416322702454935,
+        "IC_valid_dates": 247,
+        "RankIC": 0.01844802681166393,
+        "RankICIR": 0.13304647549418416,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 246,
+        "IC": 0.005843709062831867,
+        "ICIR": 0.04110769412520251,
+        "IC_valid_dates": 246,
+        "RankIC": 0.005436581919204455,
+        "RankICIR": 0.03644494422342526,
+        "RankIC_valid_dates": 246
+      },
+      "output": "runs/yahoo/us-development-20261125/ridge-2022-seed0"
+    },
+    {
+      "candidate": "trees",
+      "fold": "2022",
+      "seed": 0,
+      "selected_epoch": null,
+      "epochs": 0,
+      "dates": 246,
+      "observed_labels": 113476,
+      "stock_dates": 113476,
+      "valid": {
+        "dates": 247,
+        "IC": -0.008031169930236556,
+        "ICIR": -0.056017982641299056,
+        "IC_valid_dates": 247,
+        "RankIC": -0.004888423001180159,
+        "RankICIR": -0.03375173419015879,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 246,
+        "IC": 0.015274667970410535,
+        "ICIR": 0.10527855528275681,
+        "IC_valid_dates": 246,
+        "RankIC": 0.012113221691713512,
+        "RankICIR": 0.08145007896776156,
+        "RankIC_valid_dates": 246
+      },
+      "output": "runs/yahoo/us-development-20261125/trees-2022-seed0"
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2020",
+      "seed": 0,
+      "selected_epoch": 13,
+      "epochs": 40,
+      "dates": 248,
+      "observed_labels": 109034,
+      "stock_dates": 109038,
+      "valid": {
+        "dates": 247,
+        "IC": 0.005655845653657514,
+        "ICIR": 0.050733858059501764,
+        "IC_valid_dates": 247,
+        "RankIC": 0.00678424998110219,
+        "RankICIR": 0.052981856427342044,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 248,
+        "IC": 0.013184667901312968,
+        "ICIR": 0.08565995027266575,
+        "IC_valid_dates": 248,
+        "RankIC": 0.012554410746426535,
+        "RankICIR": 0.07923687877627913,
+        "RankIC_valid_dates": 248
+      },
+      "output": "runs/yahoo/us-development-20261125/temporal-2020-seed0"
+    },
+    {
+      "candidate": "dense",
+      "fold": "2020",
+      "seed": 0,
+      "selected_epoch": 13,
+      "epochs": 40,
+      "dates": 248,
+      "observed_labels": 109034,
+      "stock_dates": 109038,
+      "valid": {
+        "dates": 247,
+        "IC": 0.0018623678309559089,
+        "ICIR": 0.014223846319942121,
+        "IC_valid_dates": 247,
+        "RankIC": 0.000605436710262672,
+        "RankICIR": 0.004033809537641389,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 248,
+        "IC": 0.01089673316268986,
+        "ICIR": 0.07157488921872822,
+        "IC_valid_dates": 248,
+        "RankIC": 0.008189647040928427,
+        "RankICIR": 0.051297308715316806,
+        "RankIC_valid_dates": 248
+      },
+      "output": "runs/yahoo/us-development-20261125/dense-2020-seed0"
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2021",
+      "seed": 0,
+      "selected_epoch": 19,
+      "epochs": 40,
+      "dates": 247,
+      "observed_labels": 111229,
+      "stock_dates": 111229,
+      "valid": {
+        "dates": 248,
+        "IC": 0.017139472806928104,
+        "ICIR": 0.10631010816135826,
+        "IC_valid_dates": 248,
+        "RankIC": 0.018965771680144104,
+        "RankICIR": 0.11332433288574027,
+        "RankIC_valid_dates": 248
+      },
+      "development": {
+        "dates": 247,
+        "IC": 0.006940396440586955,
+        "ICIR": 0.05488955411343178,
+        "IC_valid_dates": 247,
+        "RankIC": 0.009271455040429089,
+        "RankICIR": 0.07251904490384323,
+        "RankIC_valid_dates": 247
+      },
+      "output": "runs/yahoo/us-development-20261125/temporal-2021-seed0"
+    },
+    {
+      "candidate": "dense",
+      "fold": "2021",
+      "seed": 0,
+      "selected_epoch": 19,
+      "epochs": 40,
+      "dates": 247,
+      "observed_labels": 111229,
+      "stock_dates": 111229,
+      "valid": {
+        "dates": 248,
+        "IC": 0.01109218671292454,
+        "ICIR": 0.07194095719806233,
+        "IC_valid_dates": 248,
+        "RankIC": 0.010436031804115517,
+        "RankICIR": 0.06484760377754684,
+        "RankIC_valid_dates": 248
+      },
+      "development": {
+        "dates": 247,
+        "IC": 0.016836237204600927,
+        "ICIR": 0.11940822688450631,
+        "IC_valid_dates": 247,
+        "RankIC": 0.0178687817275171,
+        "RankICIR": 0.12415317661313743,
+        "RankIC_valid_dates": 247
+      },
+      "output": "runs/yahoo/us-development-20261125/dense-2021-seed0"
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2022",
+      "seed": 0,
+      "selected_epoch": 4,
+      "epochs": 40,
+      "dates": 246,
+      "observed_labels": 113476,
+      "stock_dates": 113476,
+      "valid": {
+        "dates": 247,
+        "IC": 0.016401540416296777,
+        "ICIR": 0.13985801096737688,
+        "IC_valid_dates": 247,
+        "RankIC": 0.021979325503830485,
+        "RankICIR": 0.18728462155004047,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 246,
+        "IC": 0.0036616046930386652,
+        "ICIR": 0.03128476000153357,
+        "IC_valid_dates": 246,
+        "RankIC": 0.0023728269498440677,
+        "RankICIR": 0.01934351230924143,
+        "RankIC_valid_dates": 246
+      },
+      "output": "runs/yahoo/us-development-20261125/temporal-2022-seed0"
+    },
+    {
+      "candidate": "dense",
+      "fold": "2022",
+      "seed": 0,
+      "selected_epoch": 8,
+      "epochs": 40,
+      "dates": 246,
+      "observed_labels": 113476,
+      "stock_dates": 113476,
+      "valid": {
+        "dates": 247,
+        "IC": 0.021480119069830002,
+        "ICIR": 0.1527624318488675,
+        "IC_valid_dates": 247,
+        "RankIC": 0.021397094166618346,
+        "RankICIR": 0.1500217679859358,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 246,
+        "IC": 0.006011188219320068,
+        "ICIR": 0.04030684577542908,
+        "IC_valid_dates": 246,
+        "RankIC": 0.0070292310618536545,
+        "RankICIR": 0.04453057201793707,
+        "RankIC_valid_dates": 246
+      },
+      "output": "runs/yahoo/us-development-20261125/dense-2022-seed0"
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2020",
+      "seed": 1,
+      "selected_epoch": 8,
+      "epochs": 40,
+      "dates": 248,
+      "observed_labels": 109034,
+      "stock_dates": 109038,
+      "valid": {
+        "dates": 247,
+        "IC": -0.0011862380674251564,
+        "ICIR": -0.010604955685917725,
+        "IC_valid_dates": 247,
+        "RankIC": -0.0040489275581206755,
+        "RankICIR": -0.03150055599451036,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 248,
+        "IC": -0.0159476585703701,
+        "ICIR": -0.11462874493966496,
+        "IC_valid_dates": 248,
+        "RankIC": -0.016836577844343715,
+        "RankICIR": -0.11762141794937167,
+        "RankIC_valid_dates": 248
+      },
+      "output": "runs/yahoo/us-development-20261125/temporal-2020-seed1"
+    },
+    {
+      "candidate": "dense",
+      "fold": "2020",
+      "seed": 1,
+      "selected_epoch": 4,
+      "epochs": 40,
+      "dates": 248,
+      "observed_labels": 109034,
+      "stock_dates": 109038,
+      "valid": {
+        "dates": 247,
+        "IC": -0.005236153374725936,
+        "ICIR": -0.0505220407219244,
+        "IC_valid_dates": 247,
+        "RankIC": -0.004636571334767134,
+        "RankICIR": -0.04056873815466613,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 248,
+        "IC": -0.02124760630257306,
+        "ICIR": -0.16033822456812846,
+        "IC_valid_dates": 248,
+        "RankIC": -0.021945960313814846,
+        "RankICIR": -0.16152432442716788,
+        "RankIC_valid_dates": 248
+      },
+      "output": "runs/yahoo/us-development-20261125/dense-2020-seed1"
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2021",
+      "seed": 1,
+      "selected_epoch": 32,
+      "epochs": 40,
+      "dates": 247,
+      "observed_labels": 111229,
+      "stock_dates": 111229,
+      "valid": {
+        "dates": 248,
+        "IC": -0.0018712422474427375,
+        "ICIR": -0.011441262253617154,
+        "IC_valid_dates": 248,
+        "RankIC": -0.0020941941135115163,
+        "RankICIR": -0.012537544608781872,
+        "RankIC_valid_dates": 248
+      },
+      "development": {
+        "dates": 247,
+        "IC": 0.00195014408793165,
+        "ICIR": 0.015003925738381062,
+        "IC_valid_dates": 247,
+        "RankIC": 0.0038831654374602547,
+        "RankICIR": 0.02939829091685134,
+        "RankIC_valid_dates": 247
+      },
+      "output": "runs/yahoo/us-development-20261125/temporal-2021-seed1"
+    },
+    {
+      "candidate": "dense",
+      "fold": "2021",
+      "seed": 1,
+      "selected_epoch": 32,
+      "epochs": 40,
+      "dates": 247,
+      "observed_labels": 111229,
+      "stock_dates": 111229,
+      "valid": {
+        "dates": 248,
+        "IC": 0.0067715759025721274,
+        "ICIR": 0.04092723695853462,
+        "IC_valid_dates": 248,
+        "RankIC": 0.0050016315901907395,
+        "RankICIR": 0.029369191766665022,
+        "RankIC_valid_dates": 248
+      },
+      "development": {
+        "dates": 247,
+        "IC": -0.004316683204799737,
+        "ICIR": -0.03029107520764972,
+        "IC_valid_dates": 247,
+        "RankIC": -0.001405597471544272,
+        "RankICIR": -0.00959466889876608,
+        "RankIC_valid_dates": 247
+      },
+      "output": "runs/yahoo/us-development-20261125/dense-2021-seed1"
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2022",
+      "seed": 1,
+      "selected_epoch": 3,
+      "epochs": 40,
+      "dates": 246,
+      "observed_labels": 113476,
+      "stock_dates": 113476,
+      "valid": {
+        "dates": 247,
+        "IC": 0.0071081116557060045,
+        "ICIR": 0.07006603343506844,
+        "IC_valid_dates": 247,
+        "RankIC": 0.008887545677075958,
+        "RankICIR": 0.08548749302156762,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 246,
+        "IC": -0.01293758390704359,
+        "ICIR": -0.12906769494895287,
+        "IC_valid_dates": 246,
+        "RankIC": -0.013239637433825953,
+        "RankICIR": -0.12835129783350713,
+        "RankIC_valid_dates": 246
+      },
+      "output": "runs/yahoo/us-development-20261125/temporal-2022-seed1"
+    },
+    {
+      "candidate": "dense",
+      "fold": "2022",
+      "seed": 1,
+      "selected_epoch": 1,
+      "epochs": 40,
+      "dates": 246,
+      "observed_labels": 113476,
+      "stock_dates": 113476,
+      "valid": {
+        "dates": 247,
+        "IC": 0.014103990228978132,
+        "ICIR": 0.12914602319175505,
+        "IC_valid_dates": 247,
+        "RankIC": 0.01536641473886955,
+        "RankICIR": 0.14356594774795373,
+        "RankIC_valid_dates": 247
+      },
+      "development": {
+        "dates": 246,
+        "IC": -0.01177915173260938,
+        "ICIR": -0.11981672135050715,
+        "IC_valid_dates": 246,
+        "RankIC": -0.012731643128164166,
+        "RankICIR": -0.12588362749222254,
+        "RankIC_valid_dates": 246
+      },
+      "output": "runs/yahoo/us-development-20261125/dense-2022-seed1"
+    }
+  ],
+  "paired": [
+    {
+      "candidate": "ridge",
+      "fold": "2020",
+      "seed": 0,
+      "rankic_minus_ridge": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "candidate": "trees",
+      "fold": "2020",
+      "seed": 0,
+      "rankic_minus_ridge": 0.0007338225277496402,
+      "interval": [
+        -0.03701205347505363,
+        0.03652346256431575
+      ]
+    },
+    {
+      "candidate": "ridge",
+      "fold": "2021",
+      "seed": 0,
+      "rankic_minus_ridge": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "candidate": "trees",
+      "fold": "2021",
+      "seed": 0,
+      "rankic_minus_ridge": -0.010221307693636404,
+      "interval": [
+        -0.03619643119651734,
+        0.01825691084080306
+      ]
+    },
+    {
+      "candidate": "ridge",
+      "fold": "2022",
+      "seed": 0,
+      "rankic_minus_ridge": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "candidate": "trees",
+      "fold": "2022",
+      "seed": 0,
+      "rankic_minus_ridge": 0.006676639772509055,
+      "interval": [
+        -0.015148561586323722,
+        0.029312591938614473
+      ]
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2020",
+      "seed": 0,
+      "rankic_minus_ridge": 0.007353706751850358,
+      "interval": [
+        -0.020075962036263353,
+        0.03519400116317761
+      ]
+    },
+    {
+      "candidate": "dense",
+      "fold": "2020",
+      "seed": 0,
+      "rankic_minus_ridge": 0.0029889430463522467,
+      "interval": [
+        -0.024860292379619772,
+        0.03011779216929581
+      ]
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2021",
+      "seed": 0,
+      "rankic_minus_ridge": -0.0007557456893339048,
+      "interval": [
+        -0.02408304112871477,
+        0.025088131626896985
+      ]
+    },
+    {
+      "candidate": "dense",
+      "fold": "2021",
+      "seed": 0,
+      "rankic_minus_ridge": 0.007841580997754102,
+      "interval": [
+        -0.012228113550598576,
+        0.030714372275402343
+      ]
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2022",
+      "seed": 0,
+      "rankic_minus_ridge": -0.0030637549693603924,
+      "interval": [
+        -0.031911189187453656,
+        0.024031132667786493
+      ]
+    },
+    {
+      "candidate": "dense",
+      "fold": "2022",
+      "seed": 0,
+      "rankic_minus_ridge": 0.0015926491426491896,
+      "interval": [
+        -0.024594438374980303,
+        0.027050675038824832
+      ]
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2020",
+      "seed": 1,
+      "rankic_minus_ridge": -0.022037281838919894,
+      "interval": [
+        -0.06166691948084513,
+        0.009902014736483392
+      ]
+    },
+    {
+      "candidate": "dense",
+      "fold": "2020",
+      "seed": 1,
+      "rankic_minus_ridge": -0.02714666430839102,
+      "interval": [
+        -0.07338301758580734,
+        0.010202553545095002
+      ]
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2021",
+      "seed": 1,
+      "rankic_minus_ridge": -0.006144035292302742,
+      "interval": [
+        -0.027555489253832246,
+        0.01748965669420698
+      ]
+    },
+    {
+      "candidate": "dense",
+      "fold": "2021",
+      "seed": 1,
+      "rankic_minus_ridge": -0.011432798201307265,
+      "interval": [
+        -0.03276704278115358,
+        0.010838115335530488
+      ]
+    },
+    {
+      "candidate": "temporal",
+      "fold": "2022",
+      "seed": 1,
+      "rankic_minus_ridge": -0.018676219353030404,
+      "interval": [
+        -0.048459505965734534,
+        0.010831949199301992
+      ]
+    },
+    {
+      "candidate": "dense",
+      "fold": "2022",
+      "seed": 1,
+      "rankic_minus_ridge": -0.01816822504736861,
+      "interval": [
+        -0.04938514858238503,
+        0.013980641340395976
+      ]
+    }
+  ],
+  "protocol_sha256": "c3d68dc47f8d2d5a9529e96c4a832665e1bb7ac1b1c723b048601fffde13b709",
+  "generated_utc": "2026-11-26T16:46:04.466059+00:00"
+}

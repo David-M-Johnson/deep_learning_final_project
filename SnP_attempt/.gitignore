@@ -1,0 +1,5 @@
+# Keep small figure input summaries despite the repository data/ rule.
+!data/
+!data/*.json
+.cache/
+__pycache__/

@@ -25,15 +25,17 @@ class PositionalEncoding(nn.Module):
 
 
 class SAttention(nn.Module):
-    def __init__(self, d_model, nhead, dropout, attention_mode="dense", k=10):
+    def __init__(self, d_model, nhead, dropout, attention_mode="dense", k=10, neighbor_seed=0):
         super().__init__()
 
-        if attention_mode not in {"dense", "topk"}:
-            raise ValueError("attention_mode must be dense or topk")
+        if attention_mode not in {"dense", "topk", "random"}:
+            raise ValueError("attention_mode must be dense, topk or random")
         if not isinstance(k, int) or isinstance(k, bool) or k < 1:
             raise ValueError("k must be a positive integer")
         self.attention_mode = attention_mode
         self.k = k
+        self.neighbor_seed = neighbor_seed
+        self._neighbor_generator = torch.Generator(device="cpu").manual_seed(neighbor_seed)
         self.d_model = d_model
         self.nhead = nhead
         self.temperature = math.sqrt(self.d_model/nhead)
@@ -66,8 +68,15 @@ class SAttention(nn.Module):
         This uses dense scores: no asymptotic compute or memory saving claimed.
         Tied logits may have device-dependent top-k ordering.
         """
-        if self.attention_mode == "topk" and self.k < logits.shape[-1]:
-            indices = logits.topk(self.k, dim=-1).indices
+        if self.attention_mode in {"topk", "random"} and self.k < logits.shape[-1]:
+            if self.attention_mode == "random":
+                # Separate RNG keeps dropout/initialization matched with other modes.
+                # Evaluation is deterministic and independent of training duration.
+                generator = self._neighbor_generator if self.training else torch.Generator().manual_seed(self.neighbor_seed)
+                scores = torch.rand(logits.shape, generator=generator, device="cpu").to(logits.device)
+                indices = scores.topk(self.k, dim=-1).indices
+            else:
+                indices = logits.topk(self.k, dim=-1).indices
             keep = torch.zeros_like(logits, dtype=torch.bool)
             keep.scatter_(-1, indices, True)
             logits = logits.masked_fill(~keep, float("-inf"))
@@ -193,7 +202,7 @@ class TemporalAttention(nn.Module):
 
 
 class MASTER(nn.Module):
-    def __init__(self, d_feat, d_model, t_nhead, s_nhead, T_dropout_rate, S_dropout_rate, gate_input_start_index, gate_input_end_index, beta, attention_mode="dense", k=10):
+    def __init__(self, d_feat, d_model, t_nhead, s_nhead, T_dropout_rate, S_dropout_rate, gate_input_start_index, gate_input_end_index, beta, attention_mode="dense", k=10, neighbor_seed=0):
         super(MASTER, self).__init__()
         # market
         self.gate_input_start_index = gate_input_start_index
@@ -208,7 +217,7 @@ class MASTER(nn.Module):
             # intra-stock aggregation
             TAttention(d_model=d_model, nhead=t_nhead, dropout=T_dropout_rate),
             # inter-stock aggregation
-            SAttention(d_model=d_model, nhead=s_nhead, dropout=S_dropout_rate, attention_mode=attention_mode, k=k),
+            SAttention(d_model=d_model, nhead=s_nhead, dropout=S_dropout_rate, attention_mode=attention_mode, k=k, neighbor_seed=neighbor_seed),
             TemporalAttention(d_model=d_model),
             # decoder
             nn.Linear(d_model, 1)

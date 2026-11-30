@@ -3,7 +3,8 @@
   "font_file": "cmr10.ttf",
   "dpi": 400,
   "border_width_points": 0.75,
-  "seed_point_order": "left to right = seeds 0, 1, 2; horizontal line = arithmetic mean",
+  "seed_point_order": "authors checkpoint at left x position; our mean at right x position; error bar centered on our mean",
+  "test_error_bars": "Our mean \u00b1 sample standard deviation across seeds 0, 1, 2 (ddof=1); descriptive spread, not a confidence interval. The supplied author checkpoint has one seed and no error bar.",
   "source_files": {
     "validation": {
       "path": "milestone_figures/inputs/validation_comparison.json",
@@ -86,7 +87,8 @@
           0.05549142507150817,
           0.06828382263711531
         ],
-        "ours_mean": 0.061261125996185474
+        "ours_mean": 0.061261125996185474,
+        "ours_sample_sd_ddof1": 0.006487592586456725
       },
       {
         "metric": "RankIC",
@@ -96,7 +98,8 @@
           0.0631947819350335,
           0.07090349389749959
         ],
-        "ours_mean": 0.06810112133668686
+        "ours_mean": 0.06810112133668686,
+        "ours_sample_sd_ddof1": 0.004263339932562807
       }
     ]
   },

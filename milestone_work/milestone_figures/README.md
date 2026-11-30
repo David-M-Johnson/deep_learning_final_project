@@ -21,10 +21,13 @@ not held-out test results, and do not establish a significant width winner.
 **Caption:** Matched public-release evaluation on CSI300 at hidden width 256.
 The authors' supplied seed-0 checkpoint and our three threshold-selected models
 use the same 611 test dates, 300 inference stocks per date, target labels and
-unchanged reference evaluation code. Blue dashed lines show our evaluation of
-the authors' supplied checkpoint. Orange points show our seeds 0, 1 and 2; orange
-solid lines show their mean. Authors and ours share the same horizontal position
-in each panel; small seed offsets distinguish the points. The compact figure
+unchanged reference evaluation code. Each panel places the authors' supplied
+checkpoint on the left and our results on the right. Blue dashed marks show the
+authors' checkpoint score. The orange mark and centered error bar show our mean
+and one sample standard deviation across three seeds (n=3; denominator n−1).
+The error bar
+describes between-seed spread; it is not a confidence interval. The supplied
+authors' checkpoint has only one seed, so it has no error bar. The compact figure
 has no title or subtitle, uses a single-row legend and a y-axis range of 0 to 0.1,
 and omits workbook scores. Test performance is comparable in scale. This does not claim original proprietary-data or portfolio reproduction.
 

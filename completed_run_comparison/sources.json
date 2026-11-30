@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-11-29T19:14:43.309509-05:00",
+  "source_sha256": {
+    "milestone_work/verified_reproduction/outputs/public_release_test/comparison.csv": "634458617aa7cce3bfe9b20f12aa3c1fb61d8cbcca38ec650b00dcb750445e3b",
+    "ranking loss/results.csv": "627c2533a5e48b5e2c7fb488455f666eb571ef8fbd32246db51cbdec213e7f53",
+    "top k/results.csv": "0fb909e7970ce1619bfe0849c7b0bcd093c908028f5bf9bca1fcd5c708684495",
+    "runs/five_seed_controls/ranking_seed0/results.json": "e5e918ad42b032565f4807b91447d01346956179ac0631412d5eddeb8d411c78",
+    "runs/five_seed_controls/ranking_seed0/manifest.json": "75a20badc08d6fd8d9ebdd3403bac4d8908953fd54a8bf8edaa5dd47370d5b63",
+    "runs/five_seed_controls/ranking_seed1/results.json": "197fd10e66db11c063c66cd0ec2cef26653889e8b227160e3ce36ca5836d2f36",
+    "runs/five_seed_controls/ranking_seed1/manifest.json": "0e661672bfd1f85895b8d175a3b65f674d9439f66cd808090b3f6bdaa9cb7808",
+    "runs/five_seed_controls/ranking_seed2/results.json": "77674fb5cfb9bca8e82e292f5864c59438d31780d156c104dc7d3dde139b6d31",
+    "runs/five_seed_controls/ranking_seed2/manifest.json": "02bb816d53033d78ada7609a0d4111c3ca6bb2af064d2cd0b4741b3deec5409e",
+    "runs/five_seed_controls/ranking_seed3/results.json": "2d70a8fc3850263d718b26e2279ba4bea924aa706f8187c0b25bfc041aaea0a0",
+    "runs/five_seed_controls/ranking_seed3/manifest.json": "0ce5f7ba37893b5357a6f881899a50e636306d81f1fb4e731431295922ce5706",
+    "runs/temporal_recency_seeds/temporal_seed0/results.json": "56e1e8be32222f317558e23ebb37890a4f4888329d5df7ad4102b1f468103a70",
+    "runs/temporal_recency_seeds/temporal_seed0/manifest.json": "f189385523784722761222da19c18ed513e3a5948cfacacb16444d820757844e",
+    "runs/temporal_recency_seeds/temporal_seed1/results.json": "2469e8a26e06664275c2696048f2ca6eb88b5ece6c801d2cfba1e156209147b6",
+    "runs/temporal_recency_seeds/temporal_seed1/manifest.json": "4ada91dd73e8d5425921f0cb6b91868f90e49b110e60b15e7544a696f16ceae8",
+    "runs/temporal_recency_seeds/temporal_seed2/results.json": "5044df88ac730aa7ea5761ee0ed0ab7e619ab72a2a1f7c50cc167678154c616d",
+    "runs/temporal_recency_seeds/temporal_seed2/manifest.json": "bbe8faa8dc69101be5ce0d72970ace5b3551b6ea87c0339eecc84dd17ec14d7a"
+  },
+  "notes": "CSI300 test, 611 dates, width 256. Completed runs only. Ranking seed 0 uses new campaign, not historical duplicate. Dense reproduction uses a different training runner; Dense control is the extensions matched historical seed-0 MSE control. Unequal seed counts; exploratory test results, no significance claim. IR metrics are not annualized."
+}

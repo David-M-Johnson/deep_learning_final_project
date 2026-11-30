@@ -124,7 +124,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-dir', type=Path, default=Path(__file__).resolve().parents[2] / 'data/opensource')
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--mode', choices=['dense','topk'], default='topk')
+    p.add_argument('--mode', choices=['dense','topk','random'], default='topk')
+    p.add_argument('--neighbor-seed', type=int, default=None)
     p.add_argument('--k', type=int, default=10)
     p.add_argument('--width', type=int, default=256)
     p.add_argument('--seed', type=int, default=0)
@@ -134,6 +135,7 @@ def main():
     p.add_argument('--limit-dates', type=int, help='Smoke checks only; limits train/validation dates')
     p.add_argument('--evaluate-test', action='store_true', help='Score test once after fixed training protocol')
     a = p.parse_args()
+    if a.neighbor_seed is None: a.neighbor_seed = a.seed
     if a.output.exists() and any(a.output.iterdir()):
         p.error('Output directory must be new/empty to avoid overwriting a run')
     a.output.mkdir(parents=True, exist_ok=True)
@@ -149,6 +151,7 @@ def main():
                    'checkpoint_rule':'first epoch mean training loss <= threshold, otherwise last',
                    'validation_use':'diagnostic only; published processing caveat unresolved',
                    'label_policy':'opensource: drop missing/tails, cross-sectional sample-std zscore',
+                   'random_neighbor_policy':'uniform without replacement per target/time/head; resampled each training forward; deterministic positional evaluation masks per batch shape/head; separate CPU RNG',
                    'self_attention':'eligible, counts toward k if selected; not forced',
                    'torch':torch.__version__, 'numpy':np.__version__, 'pandas':pd.__version__,
                    'git_revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
@@ -157,7 +160,7 @@ def main():
     manifest={'config':config,'train':train.manifest,'validation':valid.manifest}
     (a.output/'manifest.json').write_text(json.dumps(manifest,indent=2))
     print(json.dumps(manifest),flush=True)
-    model = MASTER(158,a.width,4,2,.5,.5,158,221,5,a.mode,a.k).to(device)
+    model = MASTER(158,a.width,4,2,.5,.5,158,221,5,a.mode,a.k,neighbor_seed=a.neighbor_seed).to(device)
     optimizer = torch.optim.Adam(model.parameters(),lr=1e-5)
     run_start=time.perf_counter(); history=[]; reason='epoch_budget'
     for epoch in range(a.epochs):
@@ -180,7 +183,8 @@ def main():
         reason='training_loss_threshold' if stop else 'epoch_budget'
         checkpoint={'model_state_dict':model.state_dict(),'optimizer_state_dict':optimizer.state_dict(),
                     'config':config,'epoch':epoch+1,'torch_rng_state':torch.get_rng_state(),
-                    'stopping_reason':reason,'manifest':manifest}
+                    'stopping_reason':reason,'manifest':manifest,
+                    'neighbor_rng_state':model.layers[3]._neighbor_generator.get_state()}
         torch.save(checkpoint,a.output/'last.pt')
         print(json.dumps(row),flush=True)
         if stop: break

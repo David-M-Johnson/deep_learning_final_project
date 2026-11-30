@@ -1,0 +1,7 @@
+tensorflow==2.18.1
+numpy==1.26.4
+pandas==1.5.3
+scipy==1.14.1
+pyqlib==0.9.7
+# Only used for cross-framework verification, not TensorFlow training:
+torch==2.5.1

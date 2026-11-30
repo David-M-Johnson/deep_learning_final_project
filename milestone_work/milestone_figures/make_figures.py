@@ -90,11 +90,11 @@ def main():
     output_values['validation']=plotted
     # Figure 2: the matched evaluation of one supplied author model and our
     # three threshold-selected width-256 models, sharing one x position.
-    fig,axes=plt.subplots(1,2,figsize=(4.6,3.1),sharey=True)
-    fig.subplots_adjust(left=.16,right=.97,bottom=.12,top=.76,wspace=.20)
-    axes[0].set_ylabel('Correlation',labelpad=6)
+    fig,axes=plt.subplots(1,2,figsize=(5.2,3.6),sharey=True)
+    fig.subplots_adjust(left=.18,right=.98,bottom=.15,top=.70,wspace=.22)
+    axes[0].set_ylabel('Correlation',fontsize=16,labelpad=8)
     for ax,metric in zip(axes,['IC','RankIC']):
-        ax.set_title(metric,fontsize=12,pad=8)
+        ax.set_title(metric,fontsize=16,pad=10)
     test=values['test']
     reference=next(r for r in test['models'] if r['kind']=='upstream')
     ours=sorted([r for r in test['models'] if r['kind']=='local_threshold'],key=lambda r:r['seed'])
@@ -103,23 +103,26 @@ def main():
     for ax,metric in zip(axes,['IC','RankIC']):
         measured=reference['metrics'][metric]
         y=np.array([r['metrics'][metric] for r in ours])
-        ax.plot([-.23,.23],[measured,measured],color='#0072B2',lw=1.6,ls='--',zorder=3)
-        ax.scatter(np.array([-.10,0,.10]),y,s=29,color='#D55E00',edgecolors='white',linewidths=.4,zorder=5)
-        ax.plot([-.23,.23],[y.mean(),y.mean()],color='#D55E00',lw=1.5,zorder=4)
-        style_axes(ax,[],[],(0,.1),[0,.025,.05,.075,.1])
-        ax.set_xlim(-.4,.4)
+        ax.plot([-.16,.16],[measured,measured],color='#0072B2',lw=1.6,ls='--',zorder=3)
+        sample_sd=float(y.std(ddof=1))
+        ax.errorbar(1,y.mean(),yerr=sample_sd,color='#D55E00',fmt='none',
+                    capsize=4,lw=1.3,zorder=4)
+        ax.plot([.78,1.22],[y.mean(),y.mean()],color='#D55E00',lw=1.5,zorder=5)
+        style_axes(ax,[0,1],["Authors'",'Ours'],(0,.1),[0,.025,.05,.075,.1]); ax.tick_params(labelsize=14)
+        ax.set_xlim(-.45,1.55)
         plotted.append({'metric':metric,'supplied_checkpoint':measured,
-                        'ours_seed_values':y.tolist(),'ours_mean':float(y.mean())})
+                        'ours_seed_values':y.tolist(),'ours_mean':float(y.mean()),
+                        'ours_sample_sd_ddof1':sample_sd})
     handles=[Line2D([],[],color='#0072B2',lw=1.6,ls='--',label="Authors' checkpoint"),
-             Line2D([],[],linestyle='none',marker='o',color='#D55E00',markersize=5,label='Our seeds'),
-             Line2D([],[],color='#D55E00',lw=1.5,label='Our mean')]
-    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.55,.98),ncol=3,frameon=False,fontsize=12,
-               columnspacing=.6,handlelength=1.0)
+             Line2D([],[],color='#D55E00',lw=1.5,label='Our mean (n=3)')]
+    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.52,.98),ncol=2,frameon=False,fontsize=14,
+               columnspacing=.8,handlelength=1.25)
     fig.savefig(HERE/'02_matched_test_reproduction.png',dpi=400)
     plt.close(fig)
     output_values['test']=plotted
     manifest={'font':family,'font_file':cm.name,'dpi':400,'border_width_points':.75,
-        'seed_point_order':'left to right = seeds 0, 1, 2; horizontal line = arithmetic mean',
+        'seed_point_order':'authors checkpoint at left x position; our mean at right x position; error bar centered on our mean',
+        'test_error_bars':'Our mean ± sample standard deviation across seeds 0, 1, 2 (ddof=1); descriptive spread, not a confidence interval. The supplied author checkpoint has one seed and no error bar.',
         'source_files':{k:{'path':str(p.relative_to(WORKSPACE)),
                            'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for k,p in paths.items()},
         'plotted_values':output_values,

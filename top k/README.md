@@ -250,3 +250,12 @@ The original checkout stays at `../original_paper/MASTER/` and was not changed.
 
 Historical manifests and copied run source preserve their original commands/paths.
 A directory move does not change the measured runs or their archived implementations.
+
+## Random-neighbor control
+
+`src/model.py` also supports `attention_mode="random"`; `src/train.py` exposes
+`--mode random --neighbor-seed SEED`. Width and training settings are unchanged.
+`tests/test_random.py` checks neighbor counts, RNG isolation, reproducibility,
+evaluation determinism, dense equivalence at k>=N and finite gradients.
+See the root README and `run_five_seed_controls.py` for the five-seed campaign,
+mask resampling policy, generated artifact inventory and commands.
