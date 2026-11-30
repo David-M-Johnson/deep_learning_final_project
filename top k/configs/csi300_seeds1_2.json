@@ -1,0 +1,38 @@
+{
+  "width": 256,
+  "epochs": 40,
+  "device": "cpu",
+  "stop_loss": 0.95,
+  "runs": [
+    {
+      "mode": "dense",
+      "k": 300,
+      "seed": 1
+    },
+    {
+      "mode": "topk",
+      "k": 100,
+      "seed": 1
+    },
+    {
+      "mode": "topk",
+      "k": 150,
+      "seed": 1
+    },
+    {
+      "mode": "dense",
+      "k": 300,
+      "seed": 2
+    },
+    {
+      "mode": "topk",
+      "k": 100,
+      "seed": 2
+    },
+    {
+      "mode": "topk",
+      "k": 150,
+      "seed": 2
+    }
+  ]
+}

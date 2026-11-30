@@ -161,3 +161,13 @@ Datasets remain separate; checkpoints are not downloaded automatically by `git p
 ---
 
 This README was AI-generated based on specific instructions provided by the project team.
+
+## Updated top-k results through seed 3
+
+The [top-k experiment README](<top k/README.md>) now reports four-seed (0--3)
+comparisons, with [per-run results](<top k/results.csv>),
+[means and sample standard deviations](<top k/summary.csv>),
+[epoch histories](<top k/epoch_metrics.csv>) and
+[data provenance](<top k/results_provenance.json>). Dense has the highest mean IC
+and RankIC among these matched four-seed comparisons; no reliable top-k improvement
+is established. Seed 4 is running and excluded from this published snapshot.
