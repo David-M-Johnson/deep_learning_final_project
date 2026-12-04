@@ -1,9 +1,9 @@
 {
-  "captured_at": "2026-11-29T19:14:43.309509-05:00",
+  "captured_at": "2026-12-04T15:33:47.909701-05:00",
   "source_sha256": {
     "milestone_work/verified_reproduction/outputs/public_release_test/comparison.csv": "634458617aa7cce3bfe9b20f12aa3c1fb61d8cbcca38ec650b00dcb750445e3b",
     "ranking loss/results.csv": "627c2533a5e48b5e2c7fb488455f666eb571ef8fbd32246db51cbdec213e7f53",
-    "top k/results.csv": "0fb909e7970ce1619bfe0849c7b0bcd093c908028f5bf9bca1fcd5c708684495",
+    "top k/results.csv": "4cb35002998f4a7584d687b57f862823ebb0b4446f426363f386eb0136e7f5f7",
     "runs/five_seed_controls/ranking_seed0/results.json": "e5e918ad42b032565f4807b91447d01346956179ac0631412d5eddeb8d411c78",
     "runs/five_seed_controls/ranking_seed0/manifest.json": "75a20badc08d6fd8d9ebdd3403bac4d8908953fd54a8bf8edaa5dd47370d5b63",
     "runs/five_seed_controls/ranking_seed1/results.json": "197fd10e66db11c063c66cd0ec2cef26653889e8b227160e3ce36ca5836d2f36",
@@ -12,12 +12,61 @@
     "runs/five_seed_controls/ranking_seed2/manifest.json": "02bb816d53033d78ada7609a0d4111c3ca6bb2af064d2cd0b4741b3deec5409e",
     "runs/five_seed_controls/ranking_seed3/results.json": "2d70a8fc3850263d718b26e2279ba4bea924aa706f8187c0b25bfc041aaea0a0",
     "runs/five_seed_controls/ranking_seed3/manifest.json": "0ce5f7ba37893b5357a6f881899a50e636306d81f1fb4e731431295922ce5706",
+    "runs/five_seed_controls/ranking_seed4/results.json": "a3accd0a79de94261e9d26ed7ff9ac52c83d3c1d1b15c68f13f41c825e21dc60",
+    "runs/five_seed_controls/ranking_seed4/manifest.json": "7077248bbe4f6d64d5a627c3a17ccf6b31fae814b135917fbce3bab88ff72756",
     "runs/temporal_recency_seeds/temporal_seed0/results.json": "56e1e8be32222f317558e23ebb37890a4f4888329d5df7ad4102b1f468103a70",
     "runs/temporal_recency_seeds/temporal_seed0/manifest.json": "f189385523784722761222da19c18ed513e3a5948cfacacb16444d820757844e",
     "runs/temporal_recency_seeds/temporal_seed1/results.json": "2469e8a26e06664275c2696048f2ca6eb88b5ece6c801d2cfba1e156209147b6",
     "runs/temporal_recency_seeds/temporal_seed1/manifest.json": "4ada91dd73e8d5425921f0cb6b91868f90e49b110e60b15e7544a696f16ceae8",
     "runs/temporal_recency_seeds/temporal_seed2/results.json": "5044df88ac730aa7ea5761ee0ed0ab7e619ab72a2a1f7c50cc167678154c616d",
-    "runs/temporal_recency_seeds/temporal_seed2/manifest.json": "bbe8faa8dc69101be5ce0d72970ace5b3551b6ea87c0339eecc84dd17ec14d7a"
+    "runs/temporal_recency_seeds/temporal_seed2/manifest.json": "bbe8faa8dc69101be5ce0d72970ace5b3551b6ea87c0339eecc84dd17ec14d7a",
+    "runs/temporal_recency_seeds/temporal_seed3/results.json": "ae27fc3de23393375d406746644a816b4651fd2093cf48492c38deef2ba59575",
+    "runs/temporal_recency_seeds/temporal_seed3/manifest.json": "47e42b5c90b107678b563f741174471ddadfbf73746fd3b7c0eab5c6ea8855cc",
+    "runs/temporal_recency_seeds/temporal_seed4/results.json": "7b4b1da03ff5460a62d8f47fac7e25be587598d2cbe1e20247a1586a0368a7a5",
+    "runs/temporal_recency_seeds/temporal_seed4/manifest.json": "37d05fd6b8e1bac3b9cba66a2cb145a4c034ca98a90a4c6d15a44b3267028ca7",
+    "ranking loss/runs/rank05_seeds01/seed0/results.json": "6c77e2069ce830e16d54a7acf3086aeaa4d35de3a09cddc5fef69cd63fa2f326",
+    "ranking loss/runs/rank05_seeds01/seed0/manifest.json": "2cfd4a0c440deeee5f239f78857e25752f81306f47219bcb09a3fc8ab4f974c1",
+    "ranking loss/runs/rank05_seeds01/seed1/results.json": "a7aa0c3b424bd5403da475e746284ca8202e08f256fa4b72e27b1d9823b7b621",
+    "ranking loss/runs/rank05_seeds01/seed1/manifest.json": "3979a9509cc26e841f02d956509e81e0fd0324d4c54ce63f66fe3897e8ab41ff",
+    "ranking loss/runs/rank05_seeds01/seed2/results.json": "413bde7c093fa50562dd6e02d3c8d0a3219b3e8684d5ba2a39ea15a4a16b1626",
+    "ranking loss/runs/rank05_seeds01/seed2/manifest.json": "f75c637b1624d38b53f935f4a645a9ebc07c0d10a9138dc614053d0a5331ec79",
+    "ranking loss/runs/pairwise_weight_0_5_seeds3_4/seed3/results.json": "8036e8be2eb138190b05a92fe4769d2aa58629e93721cf76f80c7220cdfd1b90",
+    "ranking loss/runs/pairwise_weight_0_5_seeds3_4/seed3/manifest.json": "c8aafc4273aa876895573a4f9a102caa5708e574f8e6e8ce19c5bec2f988a82b",
+    "ranking loss/runs/pairwise_weight_1_seeds1_2/seed1/results.json": "4c1e1d4f2eb7629e2294d2a05e8b8f92953545dc4c45fc2ee87aee399865aac4",
+    "ranking loss/runs/pairwise_weight_1_seeds1_2/seed1/manifest.json": "877980c3868d8d3f5c77fb2d52e6884833526bc13699326be4bb6bf5bed08f2b",
+    "ranking loss/runs/pairwise_weight_1_seeds1_2/seed2/results.json": "adca2d7eb286fbc268a69f451964c9fa759160cf6a3d4f42bf0e5d0c2967b194",
+    "ranking loss/runs/pairwise_weight_1_seeds1_2/seed2/manifest.json": "962fd7b63c68ae9bd8bdfc1c7c03176046fa5c5e652a4c05f4e3884b0a3869c1",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed3/results.json": "534510e2589030757ceba11cab9907342c48daba78b0a9aaa412c58f53eeed05",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed3/manifest.json": "a43126666d5ef4622f4f04689e36cc5231861d493a0c47062048a056491e49e1",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed4/results.json": "ceb22f14be756c06281506ca07f5e044de273fe1d9e225c095b9490bb04aa4ab",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed4/manifest.json": "39dd2e721a2668b6458228ef3a82e0cd0d60fe5e4577ce14ed27e66767c3c22f",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed5/results.json": "e1cd0ff902260dcfe8519ba4c3348932b9ba52f1b28ee528413f5908f258180b",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed5/manifest.json": "2a3a789be298c34f5c591093f6ff5a6460373a11398a6761cb178ee0a0a2e5a0",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed6/results.json": "b2a862212da9f741ada30de8caede8cdbe617877106452377d81b0af7eae3183",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed6/manifest.json": "4587bfb105c981021db031e89a5a691c987bd626643c3aca822dfa7a3f2d4622",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed7/results.json": "047d61cc55ed8210fad0e5fbfc067365998edf6386571bf008e9ece6881224f7",
+    "ranking loss/runs/pairwise_weight_1_seeds3_7/seed7/manifest.json": "eea5b44c07d611954d054ccc4791bf716ef89f9b41014c991924352294445961"
   },
-  "notes": "CSI300 test, 611 dates, width 256. Completed runs only. Ranking seed 0 uses new campaign, not historical duplicate. Dense reproduction uses a different training runner; Dense control is the extensions matched historical seed-0 MSE control. Unequal seed counts; exploratory test results, no significance claim. IR metrics are not annualized."
+  "ranking_10_run_selection": {
+    "included": [
+      "ranking loss/runs/pairwise_weight_1_seeds1_2/seed1",
+      "ranking loss/runs/pairwise_weight_1_seeds1_2/seed2",
+      "ranking loss/runs/pairwise_weight_1_seeds3_7/seed3",
+      "ranking loss/runs/pairwise_weight_1_seeds3_7/seed4",
+      "ranking loss/runs/pairwise_weight_1_seeds3_7/seed5",
+      "ranking loss/runs/pairwise_weight_1_seeds3_7/seed6",
+      "ranking loss/runs/pairwise_weight_1_seeds3_7/seed7"
+    ],
+    "rule": "All seven completed seeds 1\u20137; no completed seed 0 available."
+  },
+  "ranking_05_run_selection": {
+    "included": [
+      "ranking loss/runs/rank05_seeds01/seed0",
+      "ranking loss/runs/rank05_seeds01/seed1",
+      "ranking loss/runs/rank05_seeds01/seed2",
+      "ranking loss/runs/pairwise_weight_0_5_seeds3_4/seed3"
+    ],
+    "rule": "Grouped seeds 0\u20132 campaign plus completed seed 3; standalone seed 1/2 reruns excluded without comparing scores; seed 4 attempts lack completed test results."
+  },
+  "notes": "CSI300 test, 611 dates, width 256. Completed runs only. Ranking 0.1 seed 0 uses new campaign, not historical duplicate. Ranking 1.0 uses seven completed seeds (1\u20137), with no seed 0. Ranking 0.5 uses four unique completed seeds (0\u20133); see explicit source selection. Dense reproduction uses a different training runner; Dense control is the extensions matched historical seed-0 MSE control. Unequal seed counts; exploratory test results, no significance claim. IR metrics are not annualized."
 }

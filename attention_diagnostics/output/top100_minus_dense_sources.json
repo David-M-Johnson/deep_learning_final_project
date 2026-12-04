@@ -1,0 +1,6 @@
+{
+  "input_sha256": {
+    "attention_diagnostics/compare_dense.py": "ba82ddcb92997adaed98b3bee9fe67ab97bde83236c448d8da43a35d28bdee35",
+    "attention_diagnostics/output/dense_comparison_change_pp.csv": "1dcbfa26650b57d3ac2cd9358c3fbe47e8fc73588bbeb24b70ea09f920dacde8"
+  }
+}

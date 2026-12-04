@@ -1,0 +1,628 @@
+{
+  "selection_sha256": "2feb217ef5f81b9a469947dd018089215f75e50e1b8552b84a389859059f2b06",
+  "finalists": [
+    {
+      "validation_rank": 1,
+      "parent_index": 0,
+      "parent_path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed0/seed-0/best_validation.pt",
+      "recipe": {
+        "name": "gate_0.5",
+        "kind": "gate_all",
+        "factor": 0.5,
+        "reason": "Shrink gate logits toward uniform feature multipliers."
+      },
+      "validation": {
+        "IC": 0.11930850728321644,
+        "ICIR": 1.082812610276397,
+        "RankIC": 0.12072670717595063,
+        "RankICIR": 1.0317333844384804
+      },
+      "parent_validation": {
+        "IC": 0.11480284733824712,
+        "ICIR": 1.0371815556669914,
+        "RankIC": 0.11735895731152243,
+        "RankICIR": 0.9911755818292948
+      },
+      "test": {
+        "IC": 0.044540557830287104,
+        "ICIR": 0.26856576356846334,
+        "RankIC": 0.04527067380140559,
+        "RankICIR": 0.26430965718041255
+      },
+      "parent_test": {
+        "IC": 0.04491869255482012,
+        "ICIR": 0.2740486044682712,
+        "RankIC": 0.046102240905166354,
+        "RankICIR": 0.2724021571482945
+      },
+      "versus_parent": {
+        "delta": -0.0008315671037607663,
+        "ci95": [
+          -0.002700666449235092,
+          0.0011131846388147905
+        ]
+      },
+      "versus_dense_mean": {
+        "delta": -0.022830420591031717,
+        "ci95": [
+          -0.045172625133397044,
+          -0.001439690508540408
+        ]
+      }
+    },
+    {
+      "validation_rank": 2,
+      "parent_index": 2,
+      "parent_path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed1/seed-1/best_validation.pt",
+      "recipe": {
+        "name": "gate_0.5",
+        "kind": "gate_all",
+        "factor": 0.5,
+        "reason": "Shrink gate logits toward uniform feature multipliers."
+      },
+      "validation": {
+        "IC": 0.11558230589787956,
+        "ICIR": 1.038807977820986,
+        "RankIC": 0.11951301887047304,
+        "RankICIR": 1.0187353545936422
+      },
+      "parent_validation": {
+        "IC": 0.11153712405632674,
+        "ICIR": 0.996580715238832,
+        "RankIC": 0.11612296771250355,
+        "RankICIR": 0.9925004816454971
+      },
+      "test": {
+        "IC": 0.037403027496712184,
+        "ICIR": 0.21953205081370883,
+        "RankIC": 0.035087910239735426,
+        "RankICIR": 0.1979742647460174
+      },
+      "parent_test": {
+        "IC": 0.03757742415944144,
+        "ICIR": 0.22180578986306282,
+        "RankIC": 0.03601844658998112,
+        "RankICIR": 0.2043681146786188
+      },
+      "versus_parent": {
+        "delta": -0.0009305363502456922,
+        "ci95": [
+          -0.002796851890205581,
+          0.0007749918756598831
+        ]
+      },
+      "versus_dense_mean": {
+        "delta": -0.03301318415270188,
+        "ci95": [
+          -0.058009072203188225,
+          -0.010337314476367826
+        ]
+      }
+    },
+    {
+      "validation_rank": 3,
+      "parent_index": 1,
+      "parent_path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed1/seed-1/best_validation.pt",
+      "recipe": {
+        "name": "gate_0.5",
+        "kind": "gate_all",
+        "factor": 0.5,
+        "reason": "Shrink gate logits toward uniform feature multipliers."
+      },
+      "validation": {
+        "IC": 0.1233067008867681,
+        "ICIR": 1.1222596263507503,
+        "RankIC": 0.1192266332822959,
+        "RankICIR": 1.046502264245071
+      },
+      "parent_validation": {
+        "IC": 0.12010178367227865,
+        "ICIR": 1.1157348395332962,
+        "RankIC": 0.11663989453141026,
+        "RankICIR": 1.0394823745142496
+      },
+      "test": {
+        "IC": 0.04566733530911854,
+        "ICIR": 0.27672757658435265,
+        "RankIC": 0.04160451329258063,
+        "RankICIR": 0.24151550849249329
+      },
+      "parent_test": {
+        "IC": 0.045985659896824765,
+        "ICIR": 0.27866745781040925,
+        "RankIC": 0.042092512752289306,
+        "RankICIR": 0.2443908105936016
+      },
+      "versus_parent": {
+        "delta": -0.0004879994597086777,
+        "ci95": [
+          -0.0020490249104425525,
+          0.0009065517166735567
+        ]
+      },
+      "versus_dense_mean": {
+        "delta": -0.02649658109985668,
+        "ci95": [
+          -0.050721296508150056,
+          -0.003616225306622143
+        ]
+      }
+    },
+    {
+      "validation_rank": 4,
+      "parent_index": 0,
+      "parent_path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed0/seed-0/best_validation.pt",
+      "recipe": {
+        "name": "gate_0.8",
+        "kind": "gate_all",
+        "factor": 0.8,
+        "reason": "Shrink gate logits toward uniform feature multipliers."
+      },
+      "validation": {
+        "IC": 0.11665068371769757,
+        "ICIR": 1.0559293394122604,
+        "RankIC": 0.11882656697095616,
+        "RankICIR": 1.0092854360581225
+      },
+      "parent_validation": {
+        "IC": 0.11480284733824712,
+        "ICIR": 1.0371815556669914,
+        "RankIC": 0.11735895731152243,
+        "RankICIR": 0.9911755818292948
+      },
+      "test": {
+        "IC": 0.04478588413535586,
+        "ICIR": 0.2719660066601387,
+        "RankIC": 0.04580616018675218,
+        "RankICIR": 0.26941231841277924
+      },
+      "parent_test": {
+        "IC": 0.04491869255482012,
+        "ICIR": 0.2740486044682712,
+        "RankIC": 0.046102240905166354,
+        "RankICIR": 0.2724021571482945
+      },
+      "versus_parent": {
+        "delta": -0.00029608071841417304,
+        "ci95": [
+          -0.0010504238489605685,
+          0.00047903297798516356
+        ]
+      },
+      "versus_dense_mean": {
+        "delta": -0.022294934205685117,
+        "ci95": [
+          -0.04409672764692466,
+          -0.0015900183725367453
+        ]
+      }
+    },
+    {
+      "validation_rank": 5,
+      "parent_index": 0,
+      "parent_path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed0/seed-0/best_validation.pt",
+      "recipe": {
+        "name": "qk_layer2_0.8",
+        "kind": "qk",
+        "layer": 2,
+        "head": -1,
+        "factor": 0.8,
+        "reason": "Scale attention logits by factor squared to soften/sharpen concentration."
+      },
+      "validation": {
+        "IC": 0.11604220560940638,
+        "ICIR": 1.0593287878249156,
+        "RankIC": 0.11834898082504404,
+        "RankICIR": 1.001782830856664
+      },
+      "parent_validation": {
+        "IC": 0.11480284733824712,
+        "ICIR": 1.0371815556669914,
+        "RankIC": 0.11735895731152243,
+        "RankICIR": 0.9911755818292948
+      },
+      "test": {
+        "IC": 0.04411461728606232,
+        "ICIR": 0.2673196785313981,
+        "RankIC": 0.04516307609216122,
+        "RankICIR": 0.2652905615986826
+      },
+      "parent_test": {
+        "IC": 0.04491869255482012,
+        "ICIR": 0.2740486044682712,
+        "RankIC": 0.046102240905166354,
+        "RankICIR": 0.2724021571482945
+      },
+      "versus_parent": {
+        "delta": -0.0009391648130051332,
+        "ci95": [
+          -0.002113139666180046,
+          0.00032799705926810633
+        ]
+      },
+      "versus_dense_mean": {
+        "delta": -0.02293801830027608,
+        "ci95": [
+          -0.04456567706502395,
+          -0.0022691594493545824
+        ]
+      }
+    }
+  ],
+  "dense_baseline_per_seed": [
+    {
+      "IC": 0.060008127853962666,
+      "ICIR": 0.37527236313267726,
+      "RankIC": 0.07020520951682341,
+      "RankICIR": 0.4316852314627385
+    },
+    {
+      "IC": 0.05549142443227395,
+      "ICIR": 0.4028295828855273,
+      "RankIC": 0.06319483814327367,
+      "RankICIR": 0.44780478567834103
+    },
+    {
+      "IC": 0.0682838210349511,
+      "ICIR": 0.46675713542191033,
+      "RankIC": 0.07090323551721485,
+      "RankICIR": 0.47116036231240443
+    }
+  ],
+  "dense_baseline_mean_RankIC": 0.06810109439243732,
+  "checks": {
+    "source_unchanged": true,
+    "frozen_selection_unchanged": true,
+    "reload_verified": true,
+    "selection_before_test_access": true
+  },
+  "uncertainty": "Paired circular date-block bootstrap, block=20, replicates=3000, seed=0; conditional on selection; no multiple-testing adjustment.",
+  "protocol": {
+    "created_unix": 1796332286.377557,
+    "smoke": false,
+    "gradient_updates": false,
+    "parent_selection": "Fresh common-validation RankIC evaluation; top five distinct run directories, best snapshot per run; numerical duplicates excluded.",
+    "finalist_selection": "Top five unique weight/architecture candidates globally across five parents and 13 recipes per parent, originals eligible; stable ties prefer originals then earlier parent/recipe. No diversity quota.",
+    "validation": "2020-04-01 through 2020-06-19; five final trading dates purged; 54 dates",
+    "training_diagnostics": "Last 60 training dates after five-date purge; per-parent activation PCA and neuron contribution ranking.",
+    "test": "Separate invocation, only frozen five finalists, their parents, and fixed canonical dense width-256 seeds 0-2; 611 dates July 2020-December 2022.",
+    "recipes": [
+      {
+        "name": "original",
+        "kind": "identity",
+        "reason": "Unedited control; wins exact ties."
+      },
+      {
+        "name": "qk_layer2_0.8",
+        "kind": "qk",
+        "layer": 2,
+        "head": -1,
+        "factor": 0.8,
+        "reason": "Scale attention logits by factor squared to soften/sharpen concentration."
+      },
+      {
+        "name": "qk_layer2_1.2",
+        "kind": "qk",
+        "layer": 2,
+        "head": -1,
+        "factor": 1.2,
+        "reason": "Scale attention logits by factor squared to soften/sharpen concentration."
+      },
+      {
+        "name": "qk_layer3_0.8",
+        "kind": "qk",
+        "layer": 3,
+        "head": -1,
+        "factor": 0.8,
+        "reason": "Scale attention logits by factor squared to soften/sharpen concentration."
+      },
+      {
+        "name": "qk_layer3_1.2",
+        "kind": "qk",
+        "layer": 3,
+        "head": -1,
+        "factor": 1.2,
+        "reason": "Scale attention logits by factor squared to soften/sharpen concentration."
+      },
+      {
+        "name": "gate_0.5",
+        "kind": "gate_all",
+        "factor": 0.5,
+        "reason": "Shrink gate logits toward uniform feature multipliers."
+      },
+      {
+        "name": "gate_0.8",
+        "kind": "gate_all",
+        "factor": 0.8,
+        "reason": "Shrink gate logits toward uniform feature multipliers."
+      },
+      {
+        "name": "temporal_pc_0.15",
+        "kind": "project",
+        "label": "temporal",
+        "mode": "pc",
+        "alpha": 0.15,
+        "reason": "Damp dominant date-centered training activation direction in FFN output."
+      },
+      {
+        "name": "temporal_pc_0.3",
+        "kind": "project",
+        "label": "temporal",
+        "mode": "pc",
+        "alpha": 0.3,
+        "reason": "Damp dominant date-centered training activation direction in FFN output."
+      },
+      {
+        "name": "temporal_neurons16_half",
+        "kind": "neurons",
+        "label": "temporal",
+        "count": 16,
+        "factor": 0.5,
+        "reason": "Damp 16 largest training RMS-times-output-norm neuron contributions."
+      },
+      {
+        "name": "stock_pc_0.15",
+        "kind": "project",
+        "label": "stock",
+        "mode": "pc",
+        "alpha": 0.15,
+        "reason": "Damp dominant date-centered training activation direction in FFN output."
+      },
+      {
+        "name": "stock_pc_0.3",
+        "kind": "project",
+        "label": "stock",
+        "mode": "pc",
+        "alpha": 0.3,
+        "reason": "Damp dominant date-centered training activation direction in FFN output."
+      },
+      {
+        "name": "stock_neurons16_half",
+        "kind": "neurons",
+        "label": "stock",
+        "count": 16,
+        "factor": 0.5,
+        "reason": "Damp 16 largest training RMS-times-output-norm neuron contributions."
+      }
+    ],
+    "baseline_paths": [
+      "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed0/seed-0/threshold_selected.pt",
+      "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed1/seed-1/threshold_selected.pt",
+      "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed2/seed-2/threshold_selected.pt"
+    ],
+    "limitations": [
+      "Test dates and earlier research results already inspected historically; retrospective experiment, not fresh holdout.",
+      "Validation reused for historical snapshots, parent and edit selection; validation optimism/multiple comparisons.",
+      "Renewed upstream validation preprocessing caveat unresolved.",
+      "Mechanistic manually specified tensor-edit search; no demonstration of unique LLM reasoning benefit.",
+      "Five finalists may share a parent; they are not independent seeds. No portfolio backtest."
+    ]
+  },
+  "selection": {
+    "finalists": [
+      {
+        "parent_index": 0,
+        "parent": {
+          "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed0/seed-0/best_validation.pt",
+          "sha256": "18a43388ab61f73ad36e1c55e9f8618419536275b32d1ba48cb54e9cd19ce5cf",
+          "architecture": {
+            "temporal": false,
+            "width": 128,
+            "mode": "dense",
+            "k": 10,
+            "seed": 0
+          },
+          "epoch": 6,
+          "validation": {
+            "IC": 0.11480284733824712,
+            "ICIR": 1.0371815556669914,
+            "RankIC": 0.11735895731152243,
+            "RankICIR": 0.9911755818292948
+          },
+          "fingerprint": "b73dffb7524e5248aba2ac6715d36167b628bb253b9e4c87c1da7d0357eaec68"
+        },
+        "recipe": {
+          "name": "gate_0.5",
+          "kind": "gate_all",
+          "factor": 0.5,
+          "reason": "Shrink gate logits toward uniform feature multipliers."
+        },
+        "validation": {
+          "IC": 0.11930850728321644,
+          "ICIR": 1.082812610276397,
+          "RankIC": 0.12072670717595063,
+          "RankICIR": 1.0317333844384804
+        },
+        "validation_gain": 0.003367749864428199,
+        "fingerprint": "16617f5dd54730065ff2960eb9cb79c709454190a17b697bd7592080eaf88e21",
+        "duplicate": false,
+        "checkpoint": "/Users/david/Desktop/HWS/deep_learning_proj/runs/validation_finalists_20261203/finalist1.pt",
+        "checkpoint_sha256": "870889437d837b79e3ae4633dd5ffa9dbca8eabbd3b14ce94b08e99903954435"
+      },
+      {
+        "parent_index": 2,
+        "parent": {
+          "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed1/seed-1/best_validation.pt",
+          "sha256": "71dfc618f258c211a7e7beff7c0ff32b42cd0c605873e0c410af223509914cbc",
+          "architecture": {
+            "temporal": false,
+            "width": 128,
+            "mode": "dense",
+            "k": 10,
+            "seed": 1
+          },
+          "epoch": 3,
+          "validation": {
+            "IC": 0.11153712405632674,
+            "ICIR": 0.996580715238832,
+            "RankIC": 0.11612296771250355,
+            "RankICIR": 0.9925004816454971
+          },
+          "fingerprint": "46883052d044fff9f83cec60a71918f6fb107845f55563733d4a2b9706da16ed"
+        },
+        "recipe": {
+          "name": "gate_0.5",
+          "kind": "gate_all",
+          "factor": 0.5,
+          "reason": "Shrink gate logits toward uniform feature multipliers."
+        },
+        "validation": {
+          "IC": 0.11558230589787956,
+          "ICIR": 1.038807977820986,
+          "RankIC": 0.11951301887047304,
+          "RankICIR": 1.0187353545936422
+        },
+        "validation_gain": 0.0033900511579694897,
+        "fingerprint": "024aadfb0866b6996d9c0bc7f78fc1d144b0e65574d687f20ce99406bf4a731f",
+        "duplicate": false,
+        "checkpoint": "/Users/david/Desktop/HWS/deep_learning_proj/runs/validation_finalists_20261203/finalist2.pt",
+        "checkpoint_sha256": "5bc37023e08912bf223699546a8404c43bd2096b0d5e5675f9d46ace17cc4282"
+      },
+      {
+        "parent_index": 1,
+        "parent": {
+          "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed1/seed-1/best_validation.pt",
+          "sha256": "531c782c1424740498d26523a4b2a0e6bf068e54aa01396ff978b2d2e03ad163",
+          "architecture": {
+            "temporal": false,
+            "width": 256,
+            "mode": "dense",
+            "k": 10,
+            "seed": 1
+          },
+          "epoch": 3,
+          "validation": {
+            "IC": 0.12010178367227865,
+            "ICIR": 1.1157348395332962,
+            "RankIC": 0.11663989453141026,
+            "RankICIR": 1.0394823745142496
+          },
+          "fingerprint": "b0bd9be1535eb130c5c637086a4415ab99e4ef4505675b0255881956e4d5cdc9"
+        },
+        "recipe": {
+          "name": "gate_0.5",
+          "kind": "gate_all",
+          "factor": 0.5,
+          "reason": "Shrink gate logits toward uniform feature multipliers."
+        },
+        "validation": {
+          "IC": 0.1233067008867681,
+          "ICIR": 1.1222596263507503,
+          "RankIC": 0.1192266332822959,
+          "RankICIR": 1.046502264245071
+        },
+        "validation_gain": 0.0025867387508856365,
+        "fingerprint": "415c74fc9298a56658990122c2b43b0c815ec82d8461fa3ea1489b689868fa31",
+        "duplicate": false,
+        "checkpoint": "/Users/david/Desktop/HWS/deep_learning_proj/runs/validation_finalists_20261203/finalist3.pt",
+        "checkpoint_sha256": "b75729268e4181a1358dccd8c9bc2f069fdac9a1c34b2decc1b637630a649800"
+      },
+      {
+        "parent_index": 0,
+        "parent": {
+          "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed0/seed-0/best_validation.pt",
+          "sha256": "18a43388ab61f73ad36e1c55e9f8618419536275b32d1ba48cb54e9cd19ce5cf",
+          "architecture": {
+            "temporal": false,
+            "width": 128,
+            "mode": "dense",
+            "k": 10,
+            "seed": 0
+          },
+          "epoch": 6,
+          "validation": {
+            "IC": 0.11480284733824712,
+            "ICIR": 1.0371815556669914,
+            "RankIC": 0.11735895731152243,
+            "RankICIR": 0.9911755818292948
+          },
+          "fingerprint": "b73dffb7524e5248aba2ac6715d36167b628bb253b9e4c87c1da7d0357eaec68"
+        },
+        "recipe": {
+          "name": "gate_0.8",
+          "kind": "gate_all",
+          "factor": 0.8,
+          "reason": "Shrink gate logits toward uniform feature multipliers."
+        },
+        "validation": {
+          "IC": 0.11665068371769757,
+          "ICIR": 1.0559293394122604,
+          "RankIC": 0.11882656697095616,
+          "RankICIR": 1.0092854360581225
+        },
+        "validation_gain": 0.0014676096594337246,
+        "fingerprint": "13eddcce22d2864a7bb257b21527c9b4301e613b8eb640fff39aef062de43658",
+        "duplicate": false,
+        "checkpoint": "/Users/david/Desktop/HWS/deep_learning_proj/runs/validation_finalists_20261203/finalist4.pt",
+        "checkpoint_sha256": "11f8b0cb5f788b4e651c833b1701fe32638401256a093506b895e10c958668d5"
+      },
+      {
+        "parent_index": 0,
+        "parent": {
+          "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width128-seed0/seed-0/best_validation.pt",
+          "sha256": "18a43388ab61f73ad36e1c55e9f8618419536275b32d1ba48cb54e9cd19ce5cf",
+          "architecture": {
+            "temporal": false,
+            "width": 128,
+            "mode": "dense",
+            "k": 10,
+            "seed": 0
+          },
+          "epoch": 6,
+          "validation": {
+            "IC": 0.11480284733824712,
+            "ICIR": 1.0371815556669914,
+            "RankIC": 0.11735895731152243,
+            "RankICIR": 0.9911755818292948
+          },
+          "fingerprint": "b73dffb7524e5248aba2ac6715d36167b628bb253b9e4c87c1da7d0357eaec68"
+        },
+        "recipe": {
+          "name": "qk_layer2_0.8",
+          "kind": "qk",
+          "layer": 2,
+          "head": -1,
+          "factor": 0.8,
+          "reason": "Scale attention logits by factor squared to soften/sharpen concentration."
+        },
+        "validation": {
+          "IC": 0.11604220560940638,
+          "ICIR": 1.0593287878249156,
+          "RankIC": 0.11834898082504404,
+          "RankICIR": 1.001782830856664
+        },
+        "validation_gain": 0.0009900235135216068,
+        "fingerprint": "96cc7de34827098356e678828593f743bc94c928ab3371212c6976a0d160d31f",
+        "duplicate": false,
+        "checkpoint": "/Users/david/Desktop/HWS/deep_learning_proj/runs/validation_finalists_20261203/finalist5.pt",
+        "checkpoint_sha256": "17eba7fd4c76d6e863e90ebc3cb04a81030e11ca1d06e10497d2fd88459a02a4"
+      }
+    ],
+    "n_snapshots": 48,
+    "n_parents": 5,
+    "n_candidates": 65,
+    "protocol_sha256": "4e668cbca1bf1182c3ecba021c9ad1525cd3cfbc89541d0bcbfa87a2594ac1c1",
+    "baseline_sha256": {
+      "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed0/seed-0/threshold_selected.pt": "74e0dceb821950ac108b8b3f447c186921f8fb67456e11bc8ce40a11e4ca5f08",
+      "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed1/seed-1/threshold_selected.pt": "0327d486cd19112eaa713fbc36edc7d340803f7d0cd60f15ec0d4df0a3311ebd",
+      "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/verified_reproduction/runs/controlled/width256-seed2/seed-2/threshold_selected.pt": "b55734086d2e8b9d232b6f430ff3f9e64a3d2b509eb86f4b669f994a0f5e3bbf"
+    },
+    "source_hashes": {
+      "weight_editing/validation_finalists.py": "b4c7eee9e5e08c2605db2681f7de80081a49d46ec6990e39e04d5034db0c384a",
+      "weight_editing/explore.py": "0a19dd00a83e2c7fe887466e4de4c6c5ab02929ae52d5e797486175226b4305c",
+      "weight_editing/validation_selected.py": "38e077907157a61d34c92fd232a9a35491c9b645077cc51881a529cd20ac6a38",
+      "temporal_attention/model.py": "55d3682be3900075b02b67d06defc403bfb8ead90dfda1731d28d9ba43e40728",
+      "temporal_attention/train.py": "62ef28c2435cb2b3fd2aeac1085fea03a4903bbdb44f55c15cf2ad96f537bebe",
+      "top k/src/model.py": "7ccd04f5c4da59fccf3c1fa8d6b87c998cc0bfea55e6dcde9e2adc8ecd0c2825",
+      "ranking loss/ranking_experiment/shared.py": "bc537effb7c3cff3fa69b2379fd6a7d535c0ed2288e99b2076591c08f5bca8f0"
+    },
+    "selection_used_test": false,
+    "frozen_unix": 1796332352.844324
+  },
+  "verification": {
+    "baseline_matches_historical_RankIC_atol": 1e-06,
+    "daily_rows_per_model": 611,
+    "daily_reaggregation_and_parent_deltas_atol": 1e-12,
+    "selection_hash_verified": true
+  }
+}

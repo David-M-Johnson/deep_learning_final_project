@@ -1,0 +1,38 @@
+{
+  "partial": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "test": {
+    "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/data/opensource/csi300_dl_test.pkl",
+    "sha256": "d05194f2b8d0a1d94e79a13abc2702e1c16c9d8e514ead3ea1b41d4de07cfd95",
+    "raw_start": "2020-06-17 00:00:00",
+    "raw_end": "2022-12-30 00:00:00",
+    "selected_start": "2020-07-01 00:00:00",
+    "selected_end": "2022-12-30 00:00:00",
+    "dates": 611,
+    "samples": 183300,
+    "stocks_min": 300,
+    "stocks_max": 300,
+    "step_len": 8,
+    "fillna_type": "ffill+bfill",
+    "raw_nonfinite_stock_features": 0,
+    "raw_missing_labels": 305,
+    "purged_final_dates": 0
+  },
+  "checkpoint_sha256": {
+    "milestone_work/verified_reproduction/runs/controlled/width256-seed0/seed-0/threshold_selected.pt": "74e0dceb821950ac108b8b3f447c186921f8fb67456e11bc8ce40a11e4ca5f08",
+    "milestone_work/verified_reproduction/runs/controlled/width256-seed1/seed-1/threshold_selected.pt": "0327d486cd19112eaa713fbc36edc7d340803f7d0cd60f15ec0d4df0a3311ebd",
+    "milestone_work/verified_reproduction/runs/controlled/width256-seed2/seed-2/threshold_selected.pt": "b55734086d2e8b9d232b6f430ff3f9e64a3d2b509eb86f4b669f994a0f5e3bbf"
+  },
+  "extract_sha256": "05670c60a18573a3db621c5bfc4839afb47386f23109ee35b2ee1dd82a4f8115",
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "aggregation": "Equal query stocks, two heads, eight input timesteps within each date; equal dates within seeds; equal seeds.",
+  "concentration": "Dense row-softmax weights before dropout; top-k includes self if selected. Conditional non-self curve renormalizes after excluding self.",
+  "structure": "Top 100 non-self neighbors of dense baseline, not a retrained top-100 model. Directed binary edge counts averaged over heads/times; summed over seed/date/query. Expected counts are uniform 100/(N-1) for eligible non-self pairs.",
+  "model_source": "Existing project adaptation top k/src/model.py; Li et al. AAAI 2024; upstream de8f58557096abde4216a701b35fc4368158d111; MIT, top k/THIRD_PARTY_MASTER_LICENSE"
+}

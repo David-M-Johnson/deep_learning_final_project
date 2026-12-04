@@ -1,0 +1,9 @@
+{
+  "classified_stocks": 408,
+  "total_stocks": 412,
+  "classified_observed_edge_fraction": 0.9916325036370249,
+  "same_sector_enrichment": 0.8916580677933569,
+  "sector_scheme": "Explicit project grouping of CSRC two-digit industries; not GICS",
+  "classification": "Official CSRC 2021-Q3 snapshot applied retrospectively; not date-by-date historical labels",
+  "cell_labels": "Observed / expected directed edge counts; random baseline respects date-specific universe and excludes self"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "https://www.csrc.gov.cn/csrc/c100103/c1558619/1558619/files/1638277734844_11692.pdf",
+  "source_page": "https://www.csrc.gov.cn/csrc/c100103/c1558619/content.shtml",
+  "provider": "China Securities Regulatory Commission (CSRC)",
+  "snapshot": "2021 Q3",
+  "publication_date": "2021-11-10",
+  "retrieved_utc": "2026-12-04T01:09:44.835524+00:00",
+  "source_pdf_sha256": "0e8af6662353037135bb8e8a08a409dcebea9c47f71e7e25b48fe66a24f8c62b",
+  "parsed_records": 4492,
+  "parser": "pdftotext -layout; carry forward two-digit industry code through subsequent stock rows",
+  "limitations": "Fixed 2021-Q3 classification applied retrospectively over 2020-2022, not date-by-date historical labels. Not used in features, training, neighbor construction or model selection. Missing stocks unclassified. Official public factual classification; no research code imported."
+}

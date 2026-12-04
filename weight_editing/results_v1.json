@@ -1,0 +1,256 @@
+{
+  "protocol": {
+    "source": "/Users/david/Desktop/HWS/deep_learning_proj/runs/temporal_recency_seeds/temporal_seed2/selected.pt",
+    "source_sha256": "a6bc49fe8df238ed718ae5ec5eb0d9ff1719cfb9efea01982ba6eceb8af7dbfd",
+    "selection": "highest validation RankIC; baseline eligible; first wins ties",
+    "edits": [
+      {
+        "name": "gate_logits_0.5",
+        "keys": [
+          "feature_gate.trans.weight",
+          "feature_gate.trans.bias"
+        ],
+        "factor": 0.5
+      },
+      {
+        "name": "gate_logits_0.8",
+        "keys": [
+          "feature_gate.trans.weight",
+          "feature_gate.trans.bias"
+        ],
+        "factor": 0.8
+      },
+      {
+        "name": "gate_logits_1.2",
+        "keys": [
+          "feature_gate.trans.weight",
+          "feature_gate.trans.bias"
+        ],
+        "factor": 1.2
+      },
+      {
+        "name": "temporal_qk_0.8",
+        "keys": [
+          "layers.2.qtrans.weight",
+          "layers.2.ktrans.weight"
+        ],
+        "factor": 0.8
+      },
+      {
+        "name": "temporal_qk_1.2",
+        "keys": [
+          "layers.2.qtrans.weight",
+          "layers.2.ktrans.weight"
+        ],
+        "factor": 1.2
+      },
+      {
+        "name": "stock_qk_0.8",
+        "keys": [
+          "layers.3.qtrans.weight",
+          "layers.3.ktrans.weight"
+        ],
+        "factor": 0.8
+      },
+      {
+        "name": "stock_qk_1.2",
+        "keys": [
+          "layers.3.qtrans.weight",
+          "layers.3.ktrans.weight"
+        ],
+        "factor": 1.2
+      },
+      {
+        "name": "pool_logits_0.8",
+        "keys": [
+          "layers.4.trans.weight"
+        ],
+        "factor": 0.8
+      },
+      {
+        "name": "pool_logits_1.2",
+        "keys": [
+          "layers.4.trans.weight"
+        ],
+        "factor": 1.2
+      },
+      {
+        "name": "gate_bias_0.0",
+        "keys": [
+          "feature_gate.trans.bias"
+        ],
+        "factor": 0.0
+      },
+      {
+        "name": "gate_bias_0.5",
+        "keys": [
+          "feature_gate.trans.bias"
+        ],
+        "factor": 0.5
+      },
+      {
+        "name": "input_bias_half",
+        "keys": [
+          "layers.0.bias"
+        ],
+        "factor": 0.5
+      },
+      {
+        "name": "temporal_ffn_output_0.8",
+        "keys": [
+          "layers.2.ffn.3.weight",
+          "layers.2.ffn.3.bias"
+        ],
+        "factor": 0.8
+      },
+      {
+        "name": "temporal_ffn_output_1.2",
+        "keys": [
+          "layers.2.ffn.3.weight",
+          "layers.2.ffn.3.bias"
+        ],
+        "factor": 1.2
+      },
+      {
+        "name": "stock_ffn_output_0.8",
+        "keys": [
+          "layers.3.ffn.3.weight",
+          "layers.3.ffn.3.bias"
+        ],
+        "factor": 0.8
+      },
+      {
+        "name": "stock_ffn_output_1.2",
+        "keys": [
+          "layers.3.ffn.3.weight",
+          "layers.3.ffn.3.bias"
+        ],
+        "factor": 1.2
+      },
+      {
+        "name": "decoder_bias_zero",
+        "keys": [
+          "layers.5.bias"
+        ],
+        "factor": 0.0
+      },
+      {
+        "name": "positive_output_scale_control",
+        "keys": [
+          "layers.5.weight",
+          "layers.5.bias"
+        ],
+        "factor": 0.5
+      }
+    ],
+    "seed": 0,
+    "training": false,
+    "limitations": [
+      "Source chosen using previously inspected test RankIC.",
+      "Validation has an unresolved upstream preprocessing caveat.",
+      "Only original and validation-selected copy are test-evaluated; no test-driven refinement.",
+      "Single checkpoint experiment; no claim of generalization."
+    ]
+  },
+  "validation_manifest": {
+    "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/data/opensource/csi300_dl_valid.pkl",
+    "sha256": "7abd9b3ff8cc72400b6fcc4c9fa3875cfd2b644f3f1eb1089ed9e9d5eb15ea11",
+    "raw_start": "2020-03-20 00:00:00",
+    "raw_end": "2020-06-30 00:00:00",
+    "selected_start": "2020-04-01 00:00:00",
+    "selected_end": "2020-06-19 00:00:00",
+    "dates": 54,
+    "samples": 16147,
+    "stocks_min": 298,
+    "stocks_max": 300,
+    "step_len": 8,
+    "fillna_type": "ffill+bfill",
+    "raw_nonfinite_stock_features": 0,
+    "raw_missing_labels": 0,
+    "purged_final_dates": 5
+  },
+  "test_manifest": {
+    "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/data/opensource/csi300_dl_test.pkl",
+    "sha256": "d05194f2b8d0a1d94e79a13abc2702e1c16c9d8e514ead3ea1b41d4de07cfd95",
+    "raw_start": "2020-06-17 00:00:00",
+    "raw_end": "2022-12-30 00:00:00",
+    "selected_start": "2020-07-01 00:00:00",
+    "selected_end": "2022-12-30 00:00:00",
+    "dates": 611,
+    "samples": 183300,
+    "stocks_min": 300,
+    "stocks_max": 300,
+    "step_len": 8,
+    "fillna_type": "ffill+bfill",
+    "raw_nonfinite_stock_features": 0,
+    "raw_missing_labels": 305,
+    "purged_final_dates": 0
+  },
+  "selected": {
+    "edit": {
+      "name": "temporal_qk_0.8",
+      "keys": [
+        "layers.2.qtrans.weight",
+        "layers.2.ktrans.weight"
+      ],
+      "factor": 0.8
+    },
+    "validation": {
+      "dates": 54,
+      "IC": 0.04191611818257613,
+      "ICIR": 0.41322568160039763,
+      "IC_valid_dates": 54,
+      "RankIC": 0.05789722815930228,
+      "RankICIR": 0.5234980916829131,
+      "RankIC_valid_dates": 54
+    },
+    "seconds": 0.7654931249853689
+  },
+  "baseline_validation": {
+    "dates": 54,
+    "IC": 0.036119856755936514,
+    "ICIR": 0.36176980134789555,
+    "IC_valid_dates": 54,
+    "RankIC": 0.05224080751485535,
+    "RankICIR": 0.47726689386275384,
+    "RankIC_valid_dates": 54
+  },
+  "test": {
+    "original": {
+      "dates": 611,
+      "IC": 0.06634371642683363,
+      "ICIR": 0.48403790662975565,
+      "IC_valid_dates": 611,
+      "RankIC": 0.07453173517316586,
+      "RankICIR": 0.5332451623514808,
+      "RankIC_valid_dates": 611
+    },
+    "selected_edit": {
+      "dates": 611,
+      "IC": 0.06714324672988628,
+      "ICIR": 0.47387132572789986,
+      "IC_valid_dates": 611,
+      "RankIC": 0.07492530504210596,
+      "RankICIR": 0.5182154299495709,
+      "RankIC_valid_dates": 611
+    }
+  },
+  "checks": {
+    "source_unchanged": true,
+    "untargeted_tensors_unchanged": true,
+    "save_reload_predictions_equal": true,
+    "positive_scale_control_passed": true
+  },
+  "paired_rankic_uncertainty": {
+    "method": "paired circular moving-block bootstrap of daily differences",
+    "seed": 0,
+    "replicates": 5000,
+    "block_length_dates": 20,
+    "mean_delta": 0.0003935698689401065,
+    "percentile_95_interval": [
+      -0.0028648132600766654,
+      0.0035479208053655394
+    ],
+    "scope": "conditional on selected checkpoint/edit and observed period; does not correct selection bias or measure seed variation"
+  }
+}

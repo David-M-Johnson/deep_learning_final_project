@@ -1,0 +1,45 @@
+{
+  "partial": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "k": 100,
+  "test": {
+    "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/data/opensource/csi300_dl_test.pkl",
+    "sha256": "d05194f2b8d0a1d94e79a13abc2702e1c16c9d8e514ead3ea1b41d4de07cfd95",
+    "raw_start": "2020-06-17 00:00:00",
+    "raw_end": "2022-12-30 00:00:00",
+    "selected_start": "2020-07-01 00:00:00",
+    "selected_end": "2022-12-30 00:00:00",
+    "dates": 611,
+    "samples": 183300,
+    "stocks_min": 300,
+    "stocks_max": 300,
+    "step_len": 8,
+    "fillna_type": "ffill+bfill",
+    "raw_nonfinite_stock_features": 0,
+    "raw_missing_labels": 305,
+    "purged_final_dates": 0
+  },
+  "checkpoint_sha256": {
+    "milestone_work/verified_reproduction/runs/controlled/width256-seed0/seed-0/threshold_selected.pt": "74e0dceb821950ac108b8b3f447c186921f8fb67456e11bc8ce40a11e4ca5f08",
+    "milestone_work/verified_reproduction/runs/controlled/width256-seed1/seed-1/threshold_selected.pt": "0327d486cd19112eaa713fbc36edc7d340803f7d0cd60f15ec0d4df0a3311ebd",
+    "milestone_work/verified_reproduction/runs/controlled/width256-seed2/seed-2/threshold_selected.pt": "b55734086d2e8b9d232b6f430ff3f9e64a3d2b509eb86f4b669f994a0f5e3bbf"
+  },
+  "analysis": "Dense baseline top-100 non-self keys selected per query/head/time; sum retained softmax weights by sector, excluding unknown keys and renormalizing each query to 1. Pool query-stock/date exposures within source sector, average heads/times and then seeds.",
+  "random_baseline": "Uniform allocation over eligible classified non-self key stocks, accounting for daily sector availability. It does NOT retain original learned weights on randomly sampled keys.",
+  "classification": "Fixed retrospective CSRC 2021-Q3 snapshot and project broad-sector grouping; not GICS.",
+  "input_sha256": {
+    "attention_diagnostics/weighted_sectors.py": "957d260d40c7d2b75184dbcd940d89290b9857f6dbd7d46a81bf15a4b862c01d",
+    "attention_diagnostics/extract.py": "05670c60a18573a3db621c5bfc4839afb47386f23109ee35b2ee1dd82a4f8115",
+    "top k/src/model.py": "7ccd04f5c4da59fccf3c1fa8d6b87c998cc0bfea55e6dcde9e2adc8ecd0c2825",
+    "attention_diagnostics/output/stock_sector_mapping.csv": "788c8c766b2cc12783f9f43aa7e523a468479da3d4391b2891162f0766554c96",
+    "attention_diagnostics/industry_sectors.csv": "7a793861608e0993c4ed10f456c963a63c927978e20c4538f7f1975e249a8bbb",
+    "attention_diagnostics/sector_sources.json": "2f7a2e2aa0e86e8ee38527e22f7a17e7310c63d50181c66abb13c90289d47b0a"
+  },
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3"
+}

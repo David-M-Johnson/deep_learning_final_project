@@ -3,6 +3,24 @@
   "font_file": "cmr10.ttf",
   "raster_dpi": 400,
   "axes": "Validation RankIC; higher indicates stronger daily cross-sectional ranking correlation.",
+  "error_bars": {
+    "dot_layout": "Individual observations offset left of mean/SD summary",
+    "definition": "Mean +/- sample SD of plotted observations, ddof=1; not SEM or confidence intervals",
+    "CSI 300_unit": "three training seeds",
+    "S&P 500_unit": "three fold means, each averaged over two completed seeds",
+    "statistics": {
+      "CSI 300": {
+        "mean": 0.11263867841956504,
+        "sample_sd": 0.007132189137822629,
+        "n_observations": 3
+      },
+      "S&P 500": {
+        "mean": 0.00802833961254828,
+        "sample_sd": 0.01020218261738467,
+        "n_observations": 3
+      }
+    }
+  },
   "sources": {
     "chinese_validation_summary": {
       "path": "data/chinese_validation_comparison.json",
@@ -39,5 +57,5 @@
       "market": "S&P 500"
     }
   },
-  "limits": "Descriptive cross-study validation comparison, not a matched experiment. Chinese is three seed scores on Q2 2020; S&P is an equal-fold mean of 2020\u20132022 development results with two completed seeds per fold. Different universes, folds, data pipelines, and aggregation. Error bars are not shown; seed points and S&P fold means are individual observations."
+  "limits": "Descriptive cross-study validation comparison, not a matched experiment. Chinese is three seed scores on Q2 2020; S&P is an equal-fold mean of 2020\u20132022 development results with two completed seeds per fold. Different universes, folds, data pipelines, and aggregation. Error bars show sample SD across CSI300 seeds or S&P fold means; these are different units of variation, not confidence intervals."
 }

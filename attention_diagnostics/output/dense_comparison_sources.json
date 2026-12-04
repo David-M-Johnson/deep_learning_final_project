@@ -1,0 +1,82 @@
+{
+  "partial": false,
+  "test": {
+    "path": "/Users/david/Desktop/HWS/deep_learning_proj/milestone_work/data/opensource/csi300_dl_test.pkl",
+    "sha256": "d05194f2b8d0a1d94e79a13abc2702e1c16c9d8e514ead3ea1b41d4de07cfd95",
+    "raw_start": "2020-06-17 00:00:00",
+    "raw_end": "2022-12-30 00:00:00",
+    "selected_start": "2020-07-01 00:00:00",
+    "selected_end": "2022-12-30 00:00:00",
+    "dates": 611,
+    "samples": 183300,
+    "stocks_min": 300,
+    "stocks_max": 300,
+    "step_len": 8,
+    "fillna_type": "ffill+bfill",
+    "raw_nonfinite_stock_features": 0,
+    "raw_missing_labels": 305,
+    "purged_final_dates": 0
+  },
+  "seed": 0,
+  "models": {
+    "Dense": {
+      "checkpoint_url": "https://github.com/David-M-Johnson/deep_learning_final_project/releases/download/csi300-seed0-checkpoints-v1/csi300-dense-mse-seed0-training.pt",
+      "sha256": "aef67da1476a183fd1548e982b0b1f8a10558ef9f9f4de7d8062af15f85ec070",
+      "epoch": 26,
+      "self_mass": 0.0024276342728432824,
+      "classified_target_peer_mass": 0.9959461890929264,
+      "same_sector_mass": 0.13754409810667242
+    },
+    "Top-100": {
+      "checkpoint_url": "https://github.com/David-M-Johnson/deep_learning_final_project/releases/download/csi300-seed0-checkpoints-v1/csi300-top100-seed0-training.pt",
+      "sha256": "709ccf58f9b05fa0e2a06779af9c711235671b5469fc73432423fe17e889990e",
+      "epoch": 25,
+      "self_mass": 0.0016964115998852516,
+      "classified_target_peer_mass": 0.9953673793134049,
+      "same_sector_mass": 0.1341356154764793
+    }
+  },
+  "matched_protocol": {
+    "width": 256,
+    "seed": 0,
+    "epochs": 40,
+    "stop_loss": 0.95,
+    "stock_features": 158,
+    "market_features": 63,
+    "lookback": 8,
+    "lr": 1e-05,
+    "beta": 5,
+    "dropout": 0.5,
+    "temporal_heads": 4,
+    "stock_heads": 2,
+    "label_policy": "opensource: drop missing/tails, cross-sectional sample-std zscore",
+    "splits": {
+      "train": {
+        "sha256": "3b2871a360c0957ec9759bd995ad26324592934c1e271e0798648c2017852714",
+        "selected_start": "2008-01-02 00:00:00",
+        "selected_end": "2020-03-24 00:00:00",
+        "dates": 2974
+      },
+      "validation": {
+        "sha256": "7abd9b3ff8cc72400b6fcc4c9fa3875cfd2b644f3f1eb1089ed9e9d5eb15ea11",
+        "selected_start": "2020-04-01 00:00:00",
+        "selected_end": "2020-06-19 00:00:00",
+        "dates": 54
+      }
+    }
+  },
+  "analysis": "Actual separately trained dense and top-100 models. Remove self, condition each query/head/time on classified destinations, then average heads/times and pool query-stock exposures within each source sector over dates. Each heatmap row sums to 1.",
+  "comparison": "Percentage-point difference Top-100 minus Dense; no random-neighbor normalization.",
+  "limitations": "Single matched seed, not multi-seed uncertainty; fixed CSRC 2021-Q3 snapshot applied retrospectively; project broad sectors, not GICS. Differences include retraining and masking, not a causal masking ablation.",
+  "input_sha256": {
+    "attention_diagnostics/compare_dense.py": "c9f5f32e6abb67f8d33595a44b8782a9a516f893016da665710356c1c0d69723",
+    "top k/src/model.py": "7ccd04f5c4da59fccf3c1fa8d6b87c998cc0bfea55e6dcde9e2adc8ecd0c2825",
+    "attention_diagnostics/output/stock_sector_mapping.csv": "788c8c766b2cc12783f9f43aa7e523a468479da3d4391b2891162f0766554c96",
+    "attention_diagnostics/industry_sectors.csv": "7a793861608e0993c4ed10f456c963a63c927978e20c4538f7f1975e249a8bbb",
+    "attention_diagnostics/sector_sources.json": "2f7a2e2aa0e86e8ee38527e22f7a17e7310c63d50181c66abb13c90289d47b0a",
+    "top k/results_provenance.json": "914736c7cdb6420d196de4e16dc90a10f0ea09203e16ee2da58eea5600d4406b"
+  },
+  "torch": "2.15.0",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3"
+}

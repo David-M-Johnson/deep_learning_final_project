@@ -3,8 +3,8 @@
 We study stock-return forecasting using Li et al.'s
 [*MASTER: Market-Guided Stock Transformer for Stock Price Forecasting*](original_paper/original_paper.pdf)
 (AAAI 2024). We reproduced a dense baseline on the authors' renewed public
-Chinese data and implemented two extensions: **top-k inter-stock attention** and
-**a pairwise ranking loss**. These are working prototypes; an improvement over
+Chinese data and implemented **top-k inter-stock attention**, **pairwise ranking
+loss**, and a **soft temporal-recency prior**. We also explored direct parameter edits. These are working prototypes; an improvement over
 the dense baseline has not been established.
 
 ## Team contributions
@@ -41,13 +41,17 @@ Higher IC and RankIC are better; lower MSE is better.
 - **Dense MASTER:** trained widths 64, 128 and 256 with three seeds each.
   Our width-256 mean test IC / RankIC were **0.0613 / 0.0681**, close to
   **0.0654 / 0.0691** from the authors' checkpoint under the same evaluation.
-- **Top-k attention:** completed runs with k = 10, 50 and 100.
+- **Top-k attention:** four completed seeds each for k = 100 and 150; one each for
+  k = 10 and 50.
   See [results](<top k/results.csv>).
-- **Ranking loss:** tested against an MSE-only control, with similar performance.
+- **Ranking loss:** completed weights 0.1 (five seeds), 0.5 (four seeds), and 1.0
+  (seven seeds), with no established improvement over dense reproduction.
   See [results](<ranking loss/README.md#completed-results>).
 
-Extension results are preliminary single-seed experiments. Top-100 was explored
-after inspecting earlier test results. Details are in the
+These comparisons have unequal seed counts and remain exploratory. Top-100 was
+explored after inspecting earlier test results. Dense reproduction and extension
+runs use separate training runners. The [completed comparison](completed_run_comparison/README.md)
+provides per-seed metrics, sample SD, SEM, LaTeX tables and rebuildable figures. Details are in the
 [dense study overview](milestone_work/verified_reproduction/reports/RESULTS_OVERVIEW.md)
 and [matched test report](milestone_work/verified_reproduction/reports/PUBLIC_RELEASE_TEST_RESULTS.md).
 
@@ -59,9 +63,11 @@ and [matched test report](milestone_work/verified_reproduction/reports/PUBLIC_RE
 | [master_tensorflow/](master_tensorflow/README.md) | Separate TensorFlow implementation, data pipeline, training scripts, verification and imported-code provenance. |
 | [top k/](<top k/README.md>) | Dense/top-k architecture, extension training and correctness tests. |
 | [ranking loss/](<ranking loss/README.md>) | Pairwise ranking objective and matched MSE-control experiments; reuses the top-k package's dense model. |
+| [weight_editing/](weight_editing/README.md) | Exploratory direct parameter editing: activation/head/gate/neuron searches, controls and seed transfer; validation-only parent/edit selection, including a five-finalist campaign with separately invoked frozen-list test evaluation and canonical dense/unedited-parent comparisons; preserved originals, no gradient training. |
 | [milestone_figures/](milestone_work/milestone_figures/README.md) | Report figures, captions, builder and plotted-value provenance. |
-| [SnP_attempt/](SnP_attempt/README.md) | Rebuildable CSI300/S&P 500 validation RankIC comparison, input summaries, captions and figure provenance; protocols differ. |
-| [completed_run_comparison/](completed_run_comparison/README.md) | Snapshot and rebuildable four-metric plots of completed width-256 dense, top-k, ranking-loss and temporal-recency test results, with seed counts and provenance. |
+| [SnP_attempt/](SnP_attempt/README.md) | Rebuildable CSI300/S&P 500 validation RankIC comparison with sample-SD error bars across plotted seed/fold observations, input summaries, captions and figure provenance; protocols differ. [Baseline diagnostic](SnP_attempt/BASELINE_DIAGNOSTIC.md) audits the recorded ridge/dense comparison and documents missing inputs for a fresh run. |
+| [completed_run_comparison/](completed_run_comparison/README.md) | Snapshot and rebuildable four-metric plots and zoomed RankIC forest plots with aligned method, seed-count and uncertainty columns in the main figure of completed width-256 dense, top-k, ranking-loss (weights 0.1, 0.5 and 1.0) and temporal-recency test results, with paper-ready PNG/SVG/PDF exports, per-seed CSV data, sample-SD/SEM summaries, LaTeX tables, seed counts, explicit rerun selection and provenance. |
+| [attention_diagnostics/](attention_diagnostics/README.md) | Rebuildable dense-attention concentration, top-100 sector count/weight-share enrichment and direct dense-versus-trained-top-100 sector-mass figures (including standalone difference and top-100-versus-random-100 PNGs), with raw summaries, fixed-checkpoint extraction and official CSRC snapshot provenance. |
 | [misc_artifacts/](misc_artifacts/README.md) | Slide-ready architecture diagrams and a data-format visual, with source builders and presentation exports. |
 | [original_paper/](original_paper/) | Read-only paper and upstream reference implementation. |
 | [codebase_walkthrough.pdf](codebase_walkthrough.pdf) | Code-first TA review guide with colorized, line-numbered source excerpts explaining model setup, tensor flow, training, checkpoints, extensions, and evaluation (20 pages). |
@@ -145,6 +151,24 @@ or after 40 epochs. Test evaluation occurs after training.
 See the [top-k protocol](<top k/README.md>) and
 [ranking-loss protocol](<ranking loss/README.md>) for details.
 
+## Paper figures and raw results
+
+- [Completed experiment comparison](completed_run_comparison/comparison_rankic.png),
+  [per-seed metrics](completed_run_comparison/completed_metrics.csv), and
+  [uncertainty summaries](completed_run_comparison/summary_uncertainty.csv).
+- [Attention concentration](attention_diagnostics/output/attention_concentration.png)
+  and [sector structure](attention_diagnostics/README.md): fixed-checkpoint,
+  post-hoc diagnostics with explicit random and dense baselines, raw summaries,
+  and retrospective classification caveats.
+- [CSI300/S&P 500 validation comparison](SnP_attempt/output/sp500_vs_csi300_validation.png)
+  and [S&P baseline diagnostic](SnP_attempt/BASELINE_DIAGNOSTIC.md): weak recorded
+  S&P learning for both MASTER and a simpler ridge model; protocols differ and
+  original S&P raw inputs are unavailable locally for a fresh reproduction.
+
+Rebuild commands and dependencies are in each linked directory README. Compact
+figure inputs and exports are versioned; downloaded datasets, checkpoints, caches
+and full training artifacts stay outside Git.
+
 ## Milestone figures
 
 - [Three-seed validation comparison](milestone_work/milestone_figures/01_three_seed_validation.png)
@@ -175,7 +199,7 @@ comparisons, with [per-run results](<top k/results.csv>),
 [epoch histories](<top k/epoch_metrics.csv>) and
 [data provenance](<top k/results_provenance.json>). Dense has the highest mean IC
 and RankIC among these matched four-seed comparisons; no reliable top-k improvement
-is established. Seed 4 is running and excluded from this published snapshot.
+is established. Seed 4 is excluded from this published snapshot.
 
 ## Five-seed ranking and random-neighbor controls
 
@@ -208,8 +232,9 @@ per-run logs, checkpoints, data/source hashes, histories, daily predictions and
 restarting the same plan; an interrupted individual training run must be moved
 aside before retrying because training does not support checkpoint resume.
 Smoke mode (`--smoke`) uses width 256 and five dates per split for one epoch,
-without test evaluation. Campaign completion and improvements must be established
-from its generated results; implementation alone supplies no new results.
+without test evaluation. The committed comparison includes all five completed
+weight-0.1 ranking seeds. Random-neighbor campaign completion and performance
+are not established by the launcher or this comparison snapshot.
 
 ## Soft recency temporal experiment
 
@@ -220,4 +245,6 @@ four-observation half-life and the same eight-observation CSI300 inputs.
 protocol and dense inter-stock attention. The directory inventory, attribution,
 checks, exact commands and generated output descriptions are in its README.
 Existing experiment code and reference sources are unchanged by this addition.
-No completed full-run results or performance gains are claimed at implementation.
+Five completed seeds (0–4) have mean test RankIC 0.0682, compared with 0.0681
+for the three-seed canonical dense reproduction. This small descriptive difference
+does not establish an improvement; see the completed comparison for seed variability.

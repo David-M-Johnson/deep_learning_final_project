@@ -1,0 +1,413 @@
+instrument,name,industry,sector
+SH600000,浦发银行,66,Financials
+SH600004,白云机场,56,Industrials
+SH600009,上海机场,56,Industrials
+SH600010,包钢股份,31,Materials
+SH600011,华能国际,44,Utilities
+SH600015,华夏银行,66,Financials
+SH600016,民生银行,66,Financials
+SH600018,上港集团,55,Industrials
+SH600019,宝钢股份,31,Materials
+SH600025,华能水电,44,Utilities
+SH600027,华电国际,44,Utilities
+SH600028,中国石化,07,Energy
+SH600029,南方航空,56,Industrials
+SH600030,中信证券,67,Financials
+SH600031,三一重工,35,Industrials
+SH600036,招商银行,66,Financials
+SH600038,中直股份,37,Industrials
+SH600039,四川路桥,48,Industrials
+SH600048,保利发展,70,Real estate
+SH600050,中国联通,63,Communication
+SH600061,国投资本,67,Financials
+SH600066,宇通客车,36,Consumer
+SH600068,,,Unclassified
+SH600079,人福医药,27,Health care
+SH600085,同仁堂,27,Health care
+SH600089,特变电工,38,Industrials
+SH600104,上汽集团,36,Consumer
+SH600109,国金证券,67,Financials
+SH600111,北方稀土,32,Materials
+SH600115,中国东航,56,Industrials
+SH600118,中国卫星,39,Technology
+SH600132,重庆啤酒,15,Consumer
+SH600143,金发科技,29,Materials
+SH600150,中国船舶,37,Industrials
+SH600161,天坛生物,27,Health care
+SH600170,上海建工,48,Industrials
+SH600176,中国巨石,30,Materials
+SH600177,雅戈尔,18,Consumer
+SH600183,生益科技,39,Technology
+SH600188,兖州煤业,06,Energy
+SH600196,复星医药,27,Health care
+SH600208,新湖中宝,70,Real estate
+SH600219,南山铝业,32,Materials
+SH600221,*ST海航,56,Industrials
+SH600233,圆通速递,60,Industrials
+SH600271,航天信息,39,Technology
+SH600276,恒瑞医药,27,Health care
+SH600297,广汇汽车,52,Consumer
+SH600299,安迪苏,27,Health care
+SH600309,万华化学,26,Materials
+SH600332,白云山,27,Health care
+SH600340,华夏幸福,70,Real estate
+SH600346,恒力石化,28,Materials
+SH600352,浙江龙盛,26,Materials
+SH600362,江西铜业,32,Materials
+SH600369,西南证券,67,Financials
+SH600372,中航电子,37,Industrials
+SH600383,金地集团,70,Real estate
+SH600390,五矿资本,69,Financials
+SH600398,海澜之家,18,Consumer
+SH600406,国电南瑞,65,Technology
+SH600426,华鲁恒升,26,Materials
+SH600436,片仔癀,27,Health care
+SH600438,通威股份,13,Consumer
+SH600460,士兰微,39,Technology
+SH600482,中国动力,37,Industrials
+SH600487,亨通光电,38,Industrials
+SH600489,中金黄金,09,Materials
+SH600498,烽火通信,39,Technology
+SH600516,方大炭素,30,Materials
+SH600519,贵州茅台,15,Consumer
+SH600521,华海药业,27,Health care
+SH600522,中天科技,38,Industrials
+SH600547,山东黄金,09,Materials
+SH600570,恒生电子,65,Technology
+SH600583,海油工程,11,Energy
+SH600584,长电科技,39,Technology
+SH600585,海螺水泥,30,Materials
+SH600588,用友网络,65,Technology
+SH600600,青岛啤酒,15,Consumer
+SH600606,绿地控股,48,Industrials
+SH600637,东方明珠,63,Communication
+SH600655,豫园股份,52,Consumer
+SH600660,福耀玻璃,30,Materials
+SH600674,川投能源,44,Utilities
+SH600690,海尔智家,38,Industrials
+SH600703,三安光电,39,Technology
+SH600705,中航产融,69,Financials
+SH600741,华域汽车,36,Consumer
+SH600745,闻泰科技,39,Technology
+SH600760,中航沈飞,37,Industrials
+SH600763,通策医疗,83,Health care
+SH600795,国电电力,44,Utilities
+SH600803,新奥股份,45,Utilities
+SH600809,山西汾酒,15,Consumer
+SH600837,海通证券,67,Financials
+SH600845,宝信软件,65,Technology
+SH600848,上海临港,70,Real estate
+SH600867,通化东宝,27,Health care
+SH600872,中炬高新,14,Consumer
+SH600884,杉杉股份,38,Industrials
+SH600886,国投电力,44,Utilities
+SH600887,伊利股份,14,Consumer
+SH600893,航发动力,37,Industrials
+SH600900,长江电力,44,Utilities
+SH600905,三峡能源,44,Utilities
+SH600918,中泰证券,67,Financials
+SH600919,江苏银行,66,Financials
+SH600926,杭州银行,66,Financials
+SH600928,西安银行,66,Financials
+SH600941,,,Unclassified
+SH600958,东方证券,67,Financials
+SH600968,海油发展,11,Energy
+SH600977,中国电影,86,Communication
+SH600989,宝丰能源,26,Materials
+SH600998,九州通,51,Consumer
+SH600999,招商证券,67,Financials
+SH601006,大秦铁路,53,Industrials
+SH601009,南京银行,66,Financials
+SH601012,隆基股份,38,Industrials
+SH601018,宁波港,55,Industrials
+SH601021,春秋航空,56,Industrials
+SH601066,中信建投,67,Financials
+SH601077,渝农商行,66,Financials
+SH601088,中国神华,06,Energy
+SH601100,恒立液压,35,Industrials
+SH601108,财通证券,67,Financials
+SH601111,中国国航,56,Industrials
+SH601117,中国化学,48,Industrials
+SH601138,工业富联,39,Technology
+SH601155,新城控股,70,Real estate
+SH601162,天风证券,67,Financials
+SH601166,兴业银行,66,Financials
+SH601169,北京银行,66,Financials
+SH601186,中国铁建,48,Industrials
+SH601198,东兴证券,67,Financials
+SH601211,国泰君安,67,Financials
+SH601212,白银有色,32,Materials
+SH601216,君正集团,26,Materials
+SH601225,陕西煤业,06,Energy
+SH601229,上海银行,66,Financials
+SH601231,环旭电子,39,Technology
+SH601236,红塔证券,67,Financials
+SH601238,广汽集团,36,Consumer
+SH601288,农业银行,66,Financials
+SH601298,青岛港,55,Industrials
+SH601318,中国平安,68,Financials
+SH601319,中国人保,68,Financials
+SH601328,交通银行,66,Financials
+SH601336,新华保险,68,Financials
+SH601360,三六零,64,Technology
+SH601377,兴业证券,67,Financials
+SH601390,中国中铁,48,Industrials
+SH601398,工商银行,66,Financials
+SH601555,东吴证券,67,Financials
+SH601577,长沙银行,66,Financials
+SH601600,中国铝业,32,Materials
+SH601601,中国太保,68,Financials
+SH601607,上海医药,52,Consumer
+SH601615,明阳智能,34,Industrials
+SH601618,中国中冶,48,Industrials
+SH601628,中国人寿,68,Financials
+SH601633,长城汽车,36,Consumer
+SH601658,邮储银行,66,Financials
+SH601668,中国建筑,48,Industrials
+SH601669,中国电建,48,Industrials
+SH601688,华泰证券,67,Financials
+SH601689,拓普集团,36,Consumer
+SH601696,中银证券,67,Financials
+SH601698,中国卫通,63,Communication
+SH601727,上海电气,34,Industrials
+SH601728,中国电信,63,Communication
+SH601766,中国中车,37,Industrials
+SH601788,光大证券,67,Financials
+SH601799,星宇股份,36,Consumer
+SH601800,中国交建,48,Industrials
+SH601808,中海油服,11,Energy
+SH601816,京沪高铁,53,Industrials
+SH601818,光大银行,66,Financials
+SH601825,沪农商行,66,Financials
+SH601828,美凯龙,72,Services
+SH601838,成都银行,66,Financials
+SH601857,中国石油,07,Energy
+SH601865,福莱特,30,Materials
+SH601868,,,Unclassified
+SH601872,招商轮船,55,Industrials
+SH601877,正泰电器,38,Industrials
+SH601878,浙商证券,67,Financials
+SH601881,中国银河,67,Financials
+SH601888,中国中免,72,Services
+SH601898,中煤能源,06,Energy
+SH601899,紫金矿业,09,Materials
+SH601901,方正证券,67,Financials
+SH601916,浙商银行,66,Financials
+SH601919,中远海控,55,Industrials
+SH601933,永辉超市,52,Consumer
+SH601939,建设银行,66,Financials
+SH601966,玲珑轮胎,29,Materials
+SH601985,中国核电,44,Utilities
+SH601988,中国银行,66,Financials
+SH601989,中国重工,37,Industrials
+SH601990,南京证券,67,Financials
+SH601992,金隅集团,30,Materials
+SH601995,中金公司,67,Financials
+SH601997,贵阳银行,66,Financials
+SH601998,中信银行,66,Financials
+SH603019,中科曙光,39,Technology
+SH603087,甘李药业,27,Health care
+SH603156,养元饮品,15,Consumer
+SH603160,汇顶科技,39,Technology
+SH603185,上机数控,35,Industrials
+SH603195,公牛集团,38,Industrials
+SH603233,大参林,52,Consumer
+SH603259,药明康德,73,Health care
+SH603260,合盛硅业,26,Materials
+SH603288,海天味业,14,Consumer
+SH603290,斯达半导,39,Technology
+SH603338,浙江鼎力,35,Industrials
+SH603369,今世缘,15,Consumer
+SH603392,万泰生物,27,Health care
+SH603486,科沃斯,38,Industrials
+SH603501,韦尔股份,39,Technology
+SH603517,绝味食品,13,Consumer
+SH603658,安图生物,27,Health care
+SH603659,璞泰来,38,Industrials
+SH603799,华友钴业,32,Materials
+SH603806,福斯特,29,Materials
+SH603833,欧派家居,21,Consumer
+SH603882,金域医学,83,Health care
+SH603899,晨光文具,24,Consumer
+SH603939,益丰药房,52,Consumer
+SH603986,兆易创新,39,Technology
+SH603993,洛阳钼业,09,Materials
+SH605117,德业股份,38,Industrials
+SH605499,东鹏饮料,15,Consumer
+SH688005,容百科技,38,Industrials
+SH688008,澜起科技,39,Technology
+SH688009,中国通号,37,Industrials
+SH688012,中微公司,35,Industrials
+SH688036,传音控股,39,Technology
+SH688065,凯赛生物,28,Materials
+SH688111,金山办公,65,Technology
+SH688126,沪硅产业-U,39,Technology
+SH688169,石头科技,38,Industrials
+SH688187,时代电气,37,Industrials
+SH688303,大全能源,38,Industrials
+SH688363,华熙生物,27,Health care
+SH688396,华润微,39,Technology
+SH688561,奇安信-U,65,Technology
+SH688599,天合光能,38,Industrials
+SH688981,中芯国际,39,Technology
+SZ000001,平安银行,66,Financials
+SZ000002,万科A,70,Real estate
+SZ000063,中兴通讯,39,Technology
+SZ000066,中国长城,39,Technology
+SZ000069,华侨城A,70,Real estate
+SZ000100,TCL科技,39,Technology
+SZ000157,中联重科,35,Industrials
+SZ000166,申万宏源,67,Financials
+SZ000301,东方盛虹,28,Materials
+SZ000333,美的集团,38,Industrials
+SZ000338,潍柴动力,36,Consumer
+SZ000408,藏格控股,26,Materials
+SZ000425,徐工机械,35,Industrials
+SZ000538,云南白药,27,Health care
+SZ000568,泸州老窖,15,Consumer
+SZ000596,古井贡酒,15,Consumer
+SZ000625,长安汽车,36,Consumer
+SZ000627,天茂集团,68,Financials
+SZ000651,格力电器,38,Industrials
+SZ000656,金科股份,70,Real estate
+SZ000661,长春高新,27,Health care
+SZ000671,阳光城,70,Real estate
+SZ000703,恒逸石化,28,Materials
+SZ000708,中信特钢,31,Materials
+SZ000709,河钢股份,31,Materials
+SZ000723,美锦能源,25,Energy
+SZ000725,京东方A,39,Technology
+SZ000728,国元证券,67,Financials
+SZ000733,振华科技,39,Technology
+SZ000768,中航西飞,37,Industrials
+SZ000776,广发证券,67,Financials
+SZ000783,长江证券,67,Financials
+SZ000786,北新建材,30,Materials
+SZ000792,盐湖股份,26,Materials
+SZ000800,一汽解放,36,Consumer
+SZ000858,五粮液,15,Consumer
+SZ000860,顺鑫农业,15,Consumer
+SZ000876,新希望,13,Consumer
+SZ000877,天山股份,30,Materials
+SZ000895,双汇发展,13,Consumer
+SZ000938,紫光股份,39,Technology
+SZ000961,中南建设,70,Real estate
+SZ000963,华东医药,52,Consumer
+SZ000977,浪潮信息,39,Technology
+SZ001289,,,Unclassified
+SZ001979,招商蛇口,70,Real estate
+SZ002001,新和成,27,Health care
+SZ002007,华兰生物,27,Health care
+SZ002008,大族激光,35,Industrials
+SZ002024,苏宁易购,52,Consumer
+SZ002027,分众传媒,72,Services
+SZ002032,苏泊尔,33,Materials
+SZ002044,美年健康,83,Health care
+SZ002049,紫光国微,39,Technology
+SZ002050,三花智控,34,Industrials
+SZ002064,华峰化学,28,Materials
+SZ002074,国轩高科,38,Industrials
+SZ002120,韵达股份,60,Industrials
+SZ002129,中环股份,38,Industrials
+SZ002142,宁波银行,66,Financials
+SZ002146,荣盛发展,70,Real estate
+SZ002153,石基信息,65,Technology
+SZ002157,正邦科技,03,Consumer
+SZ002179,中航光电,39,Technology
+SZ002180,纳思达,39,Technology
+SZ002202,金风科技,34,Industrials
+SZ002230,科大讯飞,65,Technology
+SZ002236,大华股份,39,Technology
+SZ002241,歌尔股份,39,Technology
+SZ002252,上海莱士,27,Health care
+SZ002271,东方雨虹,30,Materials
+SZ002304,洋河股份,15,Consumer
+SZ002311,海大集团,13,Consumer
+SZ002352,顺丰控股,60,Industrials
+SZ002371,北方华创,35,Industrials
+SZ002384,东山精密,39,Technology
+SZ002410,广联达,65,Technology
+SZ002414,高德红外,39,Technology
+SZ002415,海康威视,39,Technology
+SZ002422,科伦药业,27,Health care
+SZ002456,欧菲光,39,Technology
+SZ002459,晶澳科技,38,Industrials
+SZ002460,赣锋锂业,32,Materials
+SZ002463,沪电股份,39,Technology
+SZ002466,天齐锂业,32,Materials
+SZ002468,申通快递,60,Industrials
+SZ002475,立讯精密,39,Technology
+SZ002493,荣盛石化,28,Materials
+SZ002508,老板电器,38,Industrials
+SZ002555,三七互娱,64,Technology
+SZ002558,巨人网络,64,Technology
+SZ002568,百润股份,15,Consumer
+SZ002594,比亚迪,36,Consumer
+SZ002600,领益智造,39,Technology
+SZ002601,龙佰集团,26,Materials
+SZ002602,世纪华通,65,Technology
+SZ002607,中公教育,82,Services
+SZ002624,完美世界,64,Technology
+SZ002648,卫星化学,26,Materials
+SZ002673,西部证券,67,Financials
+SZ002709,天赐材料,26,Materials
+SZ002714,牧原股份,03,Consumer
+SZ002736,国信证券,67,Financials
+SZ002739,万达电影,86,Communication
+SZ002756,永兴材料,31,Materials
+SZ002773,康弘药业,27,Health care
+SZ002791,坚朗五金,33,Materials
+SZ002812,恩捷股份,29,Materials
+SZ002821,凯莱英,27,Health care
+SZ002841,视源股份,39,Technology
+SZ002916,深南电路,39,Technology
+SZ002920,德赛西威,36,Consumer
+SZ002938,鹏鼎控股,39,Technology
+SZ002939,长城证券,67,Financials
+SZ002945,华林证券,67,Financials
+SZ002958,青农商行,66,Financials
+SZ003816,中国广核,44,Utilities
+SZ300003,乐普医疗,35,Industrials
+SZ300014,亿纬锂能,38,Industrials
+SZ300015,爱尔眼科,83,Health care
+SZ300033,同花顺,69,Financials
+SZ300059,东方财富,67,Financials
+SZ300122,智飞生物,27,Health care
+SZ300124,汇川技术,38,Industrials
+SZ300136,信维通信,39,Technology
+SZ300142,沃森生物,27,Health care
+SZ300144,宋城演艺,87,Communication
+SZ300207,欣旺达,38,Industrials
+SZ300223,北京君正,39,Technology
+SZ300274,阳光电源,38,Industrials
+SZ300316,晶盛机电,35,Industrials
+SZ300347,泰格医药,73,Health care
+SZ300408,三环集团,39,Technology
+SZ300413,芒果超媒,87,Communication
+SZ300433,蓝思科技,39,Technology
+SZ300450,先导智能,35,Industrials
+SZ300454,深信服,65,Technology
+SZ300496,中科创达,65,Technology
+SZ300498,温氏股份,03,Consumer
+SZ300529,健帆生物,35,Industrials
+SZ300558,贝达药业,27,Health care
+SZ300595,欧普康视,35,Industrials
+SZ300601,康泰生物,27,Health care
+SZ300628,亿联网络,39,Technology
+SZ300661,圣邦股份,39,Technology
+SZ300676,华大基因,74,Industrials
+SZ300677,英科医疗,29,Materials
+SZ300750,宁德时代,38,Industrials
+SZ300751,迈为股份,35,Industrials
+SZ300759,康龙化成,73,Health care
+SZ300760,迈瑞医疗,35,Industrials
+SZ300763,锦浪科技,38,Industrials
+SZ300769,德方纳米,38,Industrials
+SZ300782,卓胜微,39,Technology
+SZ300866,安克创新,39,Technology
+SZ300888,稳健医疗,17,Consumer
+SZ300896,爱美客,35,Industrials
+SZ300919,中伟股份,38,Industrials
+SZ300957,贝泰妮,26,Materials
+SZ300979,华利集团,19,Consumer
+SZ300999,金龙鱼,13,Consumer

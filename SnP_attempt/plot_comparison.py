@@ -69,14 +69,21 @@ def main():
     positions = [0, 1]
     values = [cn_values, us_values]
     labels = ['CSI 300', 'S&P 500']
+    uncertainty = {}
     for pos, label, vals in zip(positions, labels, values):
         color = colors['Chinese original' if label == 'CSI 300' else 'S&P 500 adaptation']
         vals = np.asarray(vals, dtype=float)
-        offsets = np.linspace(-0.055, 0.055, len(vals))
+        # Keep individual observations clear of the mean/SD summary.
+        offsets = np.linspace(-.30, -.20, len(vals))
         ax.scatter(pos + offsets, vals, s=48, color=color, edgecolors='white',
                    linewidths=.7, zorder=3)
-        ax.plot([pos - .13, pos + .13], [vals.mean(), vals.mean()],
-                color=ink, linewidth=2.8, zorder=4)
+        mean = float(vals.mean())
+        sample_sd = float(vals.std(ddof=1))
+        uncertainty[label] = {'mean': mean, 'sample_sd': sample_sd, 'n_observations': len(vals)}
+        ax.errorbar(pos, mean, yerr=sample_sd, fmt='none', ecolor=ink,
+                    elinewidth=1.35, capsize=4, capthick=1.35, zorder=4)
+        ax.plot([pos - .13, pos + .13], [mean, mean],
+                color=ink, linewidth=2.8, zorder=5)
     ax.axhline(0, color='#777777', linewidth=.65, linestyle='--', zorder=1)
     ax.set_xlim(-.45, 1.45)
     ax.set_ylim(-.04, .14)
@@ -97,7 +104,7 @@ def main():
                markersize=8, label='CSI 300'),
         Line2D([], [], linestyle='none', marker='o', color=colors['S&P 500 adaptation'],
                markersize=8, label='S&P 500'),
-        Line2D([], [], color=ink, linewidth=1.5, label='Mean'),
+        Line2D([], [], color=ink, linewidth=1.5, label=r'Mean $\pm$ SD'),
     ]
     ax.legend(handles=handles, frameon=True, loc='upper right',
               bbox_to_anchor=(1.0, 1.0), borderaxespad=.05,
@@ -115,6 +122,11 @@ def main():
     manifest = {
         'font': family, 'font_file': cm.name, 'raster_dpi': 400,
         'axes': 'Validation RankIC; higher indicates stronger daily cross-sectional ranking correlation.',
+        'error_bars': {'dot_layout': 'Individual observations offset left of mean/SD summary',
+                       'definition': 'Mean +/- sample SD of plotted observations, ddof=1; not SEM or confidence intervals',
+                       'CSI 300_unit': 'three training seeds',
+                       'S&P 500_unit': 'three fold means, each averaged over two completed seeds',
+                       'statistics': uncertainty},
         'sources': {
             'chinese_validation_summary': {
                 'path': str(chinese_path.relative_to(HERE)),
@@ -137,7 +149,7 @@ def main():
                    'Chinese is three seed scores on Q2 2020; S&P is an equal-fold mean '
                    'of 2020–2022 development results with two completed seeds per fold. '
                    'Different universes, folds, data pipelines, and aggregation. Error bars '
-                   'are not shown; seed points and S&P fold means are individual observations.'),
+                   'show sample SD across CSI300 seeds or S&P fold means; these are different units of variation, not confidence intervals.'),
     }
     (OUTPUT / 'figure_sources.json').write_text(
         json.dumps(manifest, indent=2) + '\n')
@@ -146,7 +158,8 @@ def main():
         'Blue points show three CSI 300 seed results at the checkpoint selected by '
         'validation IC, averaged over 54 dates in Q2 2020. Orange points show equal-fold '
         'means for the S&P 500 dense model across 2020–2022, with two completed seeds '
-        'per fold; the horizontal mark is the equal-fold mean. This is a descriptive '
+        'per fold. Horizontal marks show means; vertical error bars show +/- one sample SD '
+        'across CSI 300 seeds or S&P 500 fold means, respectively, not confidence intervals. This is a descriptive '
         'cross-study comparison: markets, data pipelines, folds, and aggregation differ, '
         'so the plotted values do not isolate a market effect or establish statistical '
         'significance. Neither series is a portfolio-return measure.\n'

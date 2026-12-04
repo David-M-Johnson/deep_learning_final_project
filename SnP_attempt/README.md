@@ -9,10 +9,11 @@ original research project directory.
 
 - `data/chinese_validation_comparison.json` — three-seed CSI 300 validation summary.
 - `data/sp500_development_summary.json` — S&P 500 development experiment summary.
-- `plot_comparison.py` — validates source observations, generates the figure and records input hashes.
+- `plot_comparison.py` — validates source observations, plots individual observations to the left of mean lines with vertical sample-SD error bars, and records input hashes and uncertainty definitions.
 - `caption.txt` — generated caption, synchronized with `output/caption.txt`.
 - `.gitignore` — includes the two small input summaries and excludes plotting caches.
 - `README.md` — input inventory, regeneration commands and interpretation.
+- `BASELINE_DIAGNOSTIC.md` — audited arithmetic for the recorded ridge/dense development comparison, limitations, and inputs needed for a fresh matched baseline run.
 - `output/sp500_vs_csi300_validation.pdf` — vector figure for publication/import.
 - `output/sp500_vs_csi300_validation.png` — 400 dpi raster export.
 - `output/caption.txt` — suggested figure caption.
@@ -38,3 +39,8 @@ by validation IC. The S&P values are validation RankIC means for three folds,
 each averaged across two completed seeds. These are descriptive results from
 different markets and protocols, not a matched experiment or portfolio-return
 comparison. See `output/caption.txt` for the complete caption.
+
+Vertical error bars are mean ± one sample SD (`ddof=1`) of the three plotted
+observations: training seeds for CSI 300 and fold means for S&P 500. They are
+not SEM or confidence intervals, and the two series represent different sources
+of variation. Numerical means, SDs and counts are saved in `output/figure_sources.json`.

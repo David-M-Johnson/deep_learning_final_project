@@ -1,0 +1,16 @@
+\begin{tabular}{lrcccc}
+\toprule
+Method & $n$ & IC & RankIC & ICIR & RankICIR \\
+\midrule
+Dense reproduction & 3 & $0.0613 \pm 0.0065$ & $0.0681 \pm 0.0043$ & $0.4150 \pm 0.0469$ & $0.4502 \pm 0.0199$ \\
+Top-10 & 1 & $0.0496 \pm \mathrm{NA}$ & $0.0574 \pm \mathrm{NA}$ & $0.3398 \pm \mathrm{NA}$ & $0.3940 \pm \mathrm{NA}$ \\
+Top-50 & 1 & $0.0557 \pm \mathrm{NA}$ & $0.0653 \pm \mathrm{NA}$ & $0.3620 \pm \mathrm{NA}$ & $0.4270 \pm \mathrm{NA}$ \\
+Top-100 & 4 & $0.0572 \pm 0.0029$ & $0.0644 \pm 0.0036$ & $0.3791 \pm 0.0274$ & $0.4181 \pm 0.0461$ \\
+Top-150 & 4 & $0.0581 \pm 0.0043$ & $0.0644 \pm 0.0037$ & $0.3785 \pm 0.0295$ & $0.4081 \pm 0.0365$ \\
+Ranking loss (0.1) & 5 & $0.0596 \pm 0.0053$ & $0.0679 \pm 0.0041$ & $0.4047 \pm 0.0543$ & $0.4492 \pm 0.0453$ \\
+Ranking loss (0.5) & 4 & $0.0577 \pm 0.0058$ & $0.0669 \pm 0.0049$ & $0.4026 \pm 0.0666$ & $0.4529 \pm 0.0558$ \\
+Ranking loss (1.0) & 7 & $0.0598 \pm 0.0052$ & $0.0678 \pm 0.0052$ & $0.4199 \pm 0.0390$ & $0.4649 \pm 0.0390$ \\
+Temporal recency & 5 & $0.0598 \pm 0.0056$ & $0.0682 \pm 0.0051$ & $0.4093 \pm 0.0585$ & $0.4561 \pm 0.0533$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\footnotesize Mean $\pm$ sample SD across seeds; NA = not estimable for $n=1$. ICIR and RankICIR are not annualized.}

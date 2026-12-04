@@ -1,0 +1,14 @@
+{
+  "input_sha256": {
+    "extract.py": "05670c60a18573a3db621c5bfc4839afb47386f23109ee35b2ee1dd82a4f8115",
+    "plot.py": "e7f326e0cc44296c29087e0b6ab0916993a1824114463e5164acdd076e58d05f",
+    "fetch_sectors.py": "4851aa000ad69e5b8c5c76123b7bd11951b583eb3a9a986123dfb48b00961de1",
+    "stock_industries.csv": "b424661e8602d410513cc111113b84354fce97fec0cc24bae0adaaf7558e4e26",
+    "industry_sectors.csv": "7a793861608e0993c4ed10f456c963a63c927978e20c4538f7f1975e249a8bbb",
+    "sector_sources.json": "2f7a2e2aa0e86e8ee38527e22f7a17e7310c63d50181c66abb13c90289d47b0a",
+    "output/provenance.json": "2b04215afffd39195045f9aae2432de45b3b3f1ae73e8d0ce4fdec2d620a86be",
+    "output/seed_concentration.csv": "a93492eccac6ff588cb1094c209a971e920d74f16b75cf27859e0770a6c28ef6",
+    "output/neighbor_counts.npz": "399a54d042acbb0a5da8a927621afe84fe6838b0f7be670e0c8c188ea1cdeb97"
+  },
+  "matplotlib": "3.11.2"
+}
