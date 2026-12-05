@@ -12,7 +12,7 @@ the dense baseline has not been established.
 | Member | Contribution |
 | --- | --- |
 | Marvin Widjaja (mw2375) | Data preprocessing, attempted S&P 500 adaptation, and report contributions. |
-| David Johnson (dmj68) | Reproduced baseline results and led report writing. |
+| David Johnson (dmj68) | Reproduced dense MASTER, developed temporal-recency and attention analyses, consolidated experimental results, created all figures and the slideshow, and led report writing. |
 | Brian Yin (by336) | Implemented top-k attention and the ranking-loss method, and contributed to the report. |
 
 ## Dataset and goal
@@ -69,6 +69,7 @@ and [matched test report](milestone_work/verified_reproduction/reports/PUBLIC_RE
 | [completed_run_comparison/](completed_run_comparison/README.md) | Snapshot and rebuildable four-metric plots and zoomed RankIC forest plots with aligned method, seed-count and uncertainty columns in the main figure of completed width-256 dense, top-k, ranking-loss (weights 0.1, 0.5 and 1.0) and temporal-recency test results, with paper-ready PNG/SVG/PDF exports, per-seed CSV data, sample-SD/SEM summaries, LaTeX tables, seed counts, explicit rerun selection and provenance. |
 | [attention_diagnostics/](attention_diagnostics/README.md) | Rebuildable dense-attention concentration, top-100 sector count/weight-share enrichment and direct dense-versus-trained-top-100 sector-mass figures (including standalone difference and top-100-versus-random-100 PNGs), with raw summaries, fixed-checkpoint extraction and official CSRC snapshot provenance. |
 | [misc_artifacts/](misc_artifacts/README.md) | Slide-ready architecture diagrams and a data-format visual, with source builders and presentation exports. |
+| [output/pdf/](output/pdf/) | Paper revision feedback PDF and its editable LaTeX source, covering result corrections, methods, interpretation, and presentation. Rebuild with `pdflatex -output-directory=output/pdf output/pdf/paper_revision_feedback.tex`. |
 | [original_paper/](original_paper/) | Read-only paper and upstream reference implementation. |
 | [codebase_walkthrough.pdf](codebase_walkthrough.pdf) | Code-first TA review guide with colorized, line-numbered source excerpts explaining model setup, tensor flow, training, checkpoints, extensions, and evaluation (20 pages). |
 
