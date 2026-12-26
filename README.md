@@ -1,79 +1,111 @@
-# Stock return forecasting with MASTER
-
-If I’m trying to predict the return on a stock, how much attention should I pay to the other stocks in the market? And how much more should I care about what happened yesterday than what happened a week ago?
-
-For our deep learning final project at Cornell Tech, Marvin Widjaja, Brian Yin and I reproduced [Li et al.’s MASTER](original_paper/original_paper.pdf). The model uses eight trading days of stock and market data to rank stocks by their predicted returns. I was particularly interested in the second question, so I tested what happened when I gave more weight to recent observations.
-
-To evaluate the model, we compared the ranking it predicted each day with the ranking we actually observed. We averaged the Spearman rank correlation (RankIC) over 611 trading days on the CSI 300. Our three runs averaged **0.0681**, compared with **0.0691** for the authors’ released model. None of the three changes we tried consistently improved the rankings.
+# Extending MASTER: sparse attention, ranking-aware loss and temporal recency
 
 [Project report](https://davidmcqueston.com/media/science/master-stock-return-forecasting/report.pdf) · [Per-run results](completed_run_comparison/completed_metrics.csv) · [Matched evaluation](milestone_work/verified_reproduction/reports/PUBLIC_RELEASE_TEST_RESULTS.md)
 
-## Team contributions
+We reproduce Li et al.’s Market-Guided Stock Transformer (MASTER) and test three changes: top-k attention, a ranking-aware loss, and recency-biased temporal attention. Averaged over three seeds, the reproduction’s RankIC was 0.0681, compared with 0.0691 for the authors’ released checkpoint. None of the three modifications showed a clear improvement over dense MASTER.
 
-| Member | Contribution |
+MASTER uses intra-stock attention to capture temporal patterns within each stock and inter-stock attention to capture relationships between stocks. Each prediction uses eight trading observations with 158 stock-level features and 63 market-level features. Market information guides the reweighting of stock features before temporal and inter-stock attention produce one predicted normalized return per stock.
+
+## Data and evaluation
+
+We use the authors’ renewed public CSI300 dataset with chronological splits:
+
+| Split | Period |
 | --- | --- |
-| Marvin Widjaja | Preprocessed the data, worked on adapting MASTER to the S&P 500 and contributed to the report. |
-| David Johnson | Reproduced the dense model, tested the recency hypothesis, analyzed the attention weights, compiled the results, made the figures and slides, and led the write-up. |
-| Brian Yin | Implemented top-k attention and the ranking loss and contributed to the report. |
+| Training | January 2008–March 2020 |
+| Validation | April–June 2020 |
+| Test | July 2020–December 2022 |
+
+The return target is `close[t+5] / close[t+1] - 1`. Cross-sectional normalization standardizes each retained stock’s return using the mean and sample standard deviation of the stocks’ returns on the same date.
+
+Each day, the model assigns a score to every stock in the index. We compare these scores with the stocks’ subsequent returns and average the correlations over the test period.
+
+| Metric | Definition |
+| --- | --- |
+| IC | Mean daily Pearson correlation between predicted scores and realized returns |
+| RankIC | Mean daily Spearman correlation between predicted and realized returns |
+| ICIR / RankICIR | Mean daily correlation divided by its population standard deviation, without annualization |
+| MSE | Mean squared error against standardized returns |
+
+RankIC measures how well the model orders stocks by future returns, so we use it as the primary metric. These experiments evaluate forecasts. A trading strategy would also require portfolio rules, transaction costs and risk assumptions.
+
+## Methods
+
+### Top-k inter-stock attention
+
+We replaced dense inter-stock attention with top-k attention, restricting each stock’s attention to the k highest-scoring stocks. We select the top-k attention scores separately for each attention head and time step. We compute the full attention score matrix, mask everything but the top k entries, and apply a softmax.
+
+We tested k = 10, 50, 100 and 150. Because the implementation still computes all pairwise attention scores before it applies the mask, it does not reduce the cost of computing those scores.
+
+### Ranking-aware loss
+
+For ranking-aware loss, we add a component to the loss function that penalizes misranked stocks:
+
+```text
+Loss = MSE + λ × pairwise logistic loss
+```
+
+MSE penalizes predictions that differ in size from the normalized realized returns. The pairwise term penalizes the model when stocks are misranked relative to each other. We tested λ = 0.1, 0.5 and 1.0.
+
+### Recency-biased attention
+
+We tested whether giving recent observations more weight would improve predictions. We kept the eight-day input window and used a recency bias with a four-trading-day half-life.
+
+The bias is added to the attention logits before the softmax. If two observations have equal scores, an observation from yesterday receives twice the weight of one from five trading days ago. The experiment retains dense inter-stock attention and the original MSE objective.
+
+## Results
+
+We evaluated the authors’ released MASTER checkpoint alongside three width-256 MASTER models trained from random initialization with seeds 0–2. We used the same public CSI300 test data and the same correlation evaluator for all four checkpoints. The test period covered 611 trading days from July 2020 through December 2022.
+
+Our mean test RankIC was **0.0681 ± 0.0043**, close to the released checkpoint’s **0.0691**. Our mean IC was **0.0613**, compared with **0.0654** for the released checkpoint. The uncertainty here and in the table is the sample standard deviation across seeds.
+
+![Mean test RankIC and individual runs for the CSI300 experiments](completed_run_comparison/comparison_rankic.png)
+
+| Method | Seed IDs | Test RankIC |
+| --- | --- | ---: |
+| Dense reproduction | 0–2 | 0.0681 ± 0.0043 |
+| Dense (top-k control) | 0–3 | 0.0668 ± 0.0044 |
+| Top-10 attention | 0 | 0.0574 |
+| Top-50 attention | 0 | 0.0653 |
+| Top-100 attention | 0–3 | 0.0644 ± 0.0036 |
+| Top-150 attention | 0–3 | 0.0644 ± 0.0037 |
+| Ranking loss (λ = 0.1) | 0–4 | 0.0679 ± 0.0041 |
+| Ranking loss (λ = 0.5) | 0–3 | 0.0669 ± 0.0049 |
+| Ranking loss (λ = 1.0) | 1–7 | 0.0678 ± 0.0052 |
+| Temporal recency | 0–4 | 0.0682 ± 0.0051 |
+
+Seed ID ranges are inclusive. Single-seed entries have no estimate of variation across seeds. We list both dense baselines because the experiments used different training runners.
+
+Top-100 and top-150 improved IC and RankIC at seed zero, but those gains disappeared after we averaged over four seeds. Dense attention had higher mean IC and RankIC than top-100 and top-150 across seeds 0–3. Ranking penalties and recency-biased attention produced mean RankIC values close to the dense reproduction.
+
+The clearest lesson was that gains from one seed may not hold across additional runs. We chose to pursue top-100 and top-150 after we saw initial test results, and the experiments used different seed sets and training runners. These comparisons are exploratory. They do not establish identical training to the original paper or reproduce its unavailable proprietary data.
+
+The [completed comparison](completed_run_comparison/README.md) provides per-seed metrics, sample SD, SEM, LaTeX tables and rebuildable figures. The [top-k results](<top k/summary.csv>) give the matched four-seed dense control.
+
+## Attention structure
+
+The top 100 neighbors receive **63.1%** of the total attention mass, compared with **33.3%** under uniform attention. Within-sector connections are generally less frequent than expected under uniform random selection after adjustment for sector size.
+
+These are post-hoc diagnostics of a fixed checkpoint. The [attention analysis](attention_diagnostics/README.md) includes dense, top-100 and random-100 comparisons, raw summaries and caveats about retrospective sector classification.
+
+## S&P 500 adaptation
+
+We also tried to adapt MASTER to the S&P 500 using Yahoo Finance data. The adaptation required reconstructed stock features and U.S. market inputs for the market gate.
+
+Across three recorded 2020–2022 development folds, MASTER achieved a mean RankIC of approximately **−0.0005** over two completed seeds. Ridge regression achieved **0.0069**. Only six of the nine planned MASTER trials finished. We could not tell whether the weak performance came from preprocessing, feature construction, market signal or training.
+
+These folds served development rather than a final test. The [baseline diagnostic](SnP_attempt/BASELINE_DIAGNOSTIC.md) records the comparison and the missing raw inputs for a fresh reproduction.
 
 ## Reproduce the comparison figure
 
-![Mean test RankIC and individual runs for the CSI 300 experiments](completed_run_comparison/comparison_rankic.png)
-
-You can reproduce this figure from the [saved results](completed_run_comparison/README.md) without a GPU or the original stock data. Run the following from the repository root with Python 3.11.
+Run these commands from the repository root with Python 3.11. The saved results are sufficient, so this figure requires neither a GPU nor the original stock data.
 
 ```sh
 python -m pip install numpy pandas matplotlib
 python completed_run_comparison/plot.py
 ```
 
-## What changed
-
-**Which stocks matter?** We let each stock attend to just the 100 or 150 stocks it assigned the greatest weight to. Both versions beat the dense model on our first run. When we repeated the comparison across four matched seeds, the dense model did slightly better on average. The [four-seed comparison](<top k/summary.csv>) uses a separate dense control from the three-run reproduction above.
-
-**What should we penalize?** A model can get the size of two returns wrong and still put the stocks in the right order. We added a penalty for reversing the order. The three weights we tried gave us results close to the original model’s.
-
-**How much should yesterday count?** In my [recency experiment](temporal_attention/README.md), I gave older observations progressively less weight. Mean test RankIC was 0.0682 over five runs. The difference from 0.0681 was much smaller than the variation from one run to the next.
-
-We also tried MASTER on the S&P 500. On [three validation folds](SnP_attempt/BASELINE_DIAGNOSTIC.md), ridge regression averaged 0.0069 RankIC and MASTER averaged −0.0005 across the two completed seeds. Only six of the nine planned MASTER trials finished. Both correlations were close to zero. We used these folds for development.
-
-## Dataset and goal
-
-We train on the released CSI 300 data and evaluate daily stock rankings from July 2020 through December 2022.
-
-See [data download instructions](milestone_work/data/README.md).
-Dense reproduction loads data from `milestone_work/data/opensource/`; extension
-runners default to `data/opensource/` and accept `--data-dir` to select another location.
-
-## Evaluation and results
-
-We calculate the correlations across stocks each day and average them over the test dates.
-
-| Metric | Meaning |
-| --- | --- |
-| IC | Mean daily Pearson correlation between predicted scores and realized returns. |
-| RankIC | Mean daily Spearman correlation between predicted and realized returns. |
-| ICIR / RankICIR | Mean daily correlation divided by its population standard deviation, without annualizing. |
-| MSE | Mean squared error against standardized returns. |
-
-We want higher IC and RankIC and lower MSE.
-
-- **Dense MASTER:** trained widths 64, 128 and 256 with three seeds each.
-  Our width-256 mean test IC / RankIC were **0.0613 / 0.0681**, close to
-  **0.0654 / 0.0691** from the authors' checkpoint under the same evaluation.
-- **Top-k attention:** four completed seeds each for k = 100 and 150; one each for
-  k = 10 and 50.
-  See [results](<top k/results.csv>).
-- **Ranking loss:** completed weights 0.1 (five seeds), 0.5 (four seeds), and 1.0
-  (seven seeds), with no established improvement over dense reproduction.
-  See [results](<ranking loss/README.md#completed-results>).
-
-We used different numbers of seeds for different experiments and chose to try top-100 after seeing earlier test results. The reproduction and extensions use separate training scripts, so we treat these comparisons as exploratory. The [completed comparison](completed_run_comparison/README.md)
-provides per-seed metrics, sample SD, SEM, LaTeX tables and rebuildable figures. Details are in the
-[dense study overview](milestone_work/verified_reproduction/reports/RESULTS_OVERVIEW.md)
-and [matched test report](milestone_work/verified_reproduction/reports/PUBLIC_RELEASE_TEST_RESULTS.md).
-
-## Code and running it
+## Code
 
 | Location | Purpose |
 | --- | --- |
@@ -90,14 +122,15 @@ and [matched test report](milestone_work/verified_reproduction/reports/PUBLIC_RE
 | [original_paper/](original_paper/) | Read-only paper and upstream reference implementation. |
 | [codebase_walkthrough.pdf](codebase_walkthrough.pdf) | A 20-page walkthrough of the model, training and evaluation with line-numbered excerpts from the code. |
 
-`milestone_work/base_model/` is an earlier baseline copy. `sandbox/` and
-`david/reproduction/` are local development work, not the submission entry points.
-Detailed source inventories and experiment protocols live in the linked READMEs.
+`milestone_work/base_model/` is an earlier baseline copy. `sandbox/` and `david/reproduction/` contain local development work. Detailed source inventories and experiment protocols remain in the linked READMEs.
+
+<details>
+<summary>Training commands and environment setup</summary>
 
 Commands below use Python 3.11 on macOS/Linux. Start each block from the
 repository root. Download and extract the three CSI300 pickle files to
 `milestone_work/data/opensource/` before training. Use a new output directory
-when repeating a run. Fresh-install and smoke-test checks are documented
+when you repeat a run. Fresh-install and smoke-test checks are documented
 [here](milestone_work/verified_reproduction/reports/COMMAND_VERIFICATION.md).
 
 Initialize the pinned reference checkout and install the dense environment:
@@ -169,28 +202,17 @@ or after 40 epochs. Test evaluation occurs after training.
 See the [top-k protocol](<top k/README.md>) and
 [ranking-loss protocol](<ranking loss/README.md>) for details.
 
-## Paper figures and raw results
+</details>
 
-- [Completed experiment comparison](completed_run_comparison/comparison_rankic.png),
-  [per-seed metrics](completed_run_comparison/completed_metrics.csv), and
-  [uncertainty summaries](completed_run_comparison/summary_uncertainty.csv).
-- [Attention concentration](attention_diagnostics/output/attention_concentration.png)
-  and [sector structure](attention_diagnostics/README.md): fixed-checkpoint,
-  post-hoc diagnostics with explicit random and dense baselines, raw summaries,
-  and retrospective classification caveats.
-- [CSI300/S&P 500 validation comparison](SnP_attempt/output/sp500_vs_csi300_validation.png)
-  and [S&P baseline diagnostic](SnP_attempt/BASELINE_DIAGNOSTIC.md): weak recorded
-  S&P learning for both MASTER and a simpler ridge model; protocols differ and
-  original S&P raw inputs are unavailable locally for a fresh reproduction.
+## Additional experiments and artifacts
 
-Rebuild commands and dependencies are in each linked directory README. Compact
-figure inputs and exports are versioned; downloaded datasets, checkpoints, caches
-and full training artifacts stay outside Git.
+- [Five-seed controls](run_five_seed_controls.py): launcher for ranking-loss and random-neighbor campaigns. The [top-k documentation](<top k/README.md>) describes random masks and the experiment protocol. Launcher availability does not establish completed random-neighbor results.
+- [Temporal recency](temporal_attention/README.md): architecture, attribution, checks and commands for the five-seed recency experiment.
+- [Attention concentration](attention_diagnostics/output/attention_concentration.png) and [sector structure](attention_diagnostics/README.md): fixed-checkpoint diagnostics and source data.
+- [CSI300/S&P 500 validation comparison](SnP_attempt/output/sp500_vs_csi300_validation.png): recorded validation performance and uncertainty.
+- [Three-seed validation comparison](milestone_work/milestone_figures/01_three_seed_validation.png) and [matched test comparison](milestone_work/milestone_figures/02_matched_test_reproduction.png): reproduction figures.
 
-## Milestone figures
-
-- [Three-seed validation comparison](milestone_work/milestone_figures/01_three_seed_validation.png)
-- [Matched width-256 test comparison](milestone_work/milestone_figures/02_matched_test_reproduction.png)
+Compact figure inputs and exports are versioned. Downloaded datasets, checkpoints, caches and full training artifacts stay outside Git.
 
 ## Download trained models
 
@@ -200,68 +222,18 @@ Each `*-training.pt` file is about 9 MB and includes weights, optimizer state an
 training metadata. The release includes a checksum manifest and loading instructions.
 Datasets remain separate; checkpoints are not downloaded automatically by `git pull`.
 
+## Contributors
+
+| Member | Contribution |
+| --- | --- |
+| Marvin Widjaja | Preprocessed the data, worked on adapting MASTER to the S&P 500 and contributed to the report. |
+| David Johnson | Reproduced the dense model, tested the recency hypothesis, analyzed the attention weights, compiled the results, made the figures and slides, and led the write-up. |
+| Brian Yin | Implemented top-k attention and the ranking loss and contributed to the report. |
+
 ## References
 
 - Tong Li et al. *MASTER: Market-Guided Stock Transformer for Stock Price Forecasting*. AAAI 2024, 38(1), 162–170. [Paper](original_paper/original_paper.pdf); [arXiv](https://arxiv.org/abs/2312.15235).
 - [Official MASTER implementation](https://github.com/SJTU-DMTai/MASTER), revision `de8f58557096abde4216a701b35fc4368158d111`, under the [MIT license](milestone_work/verified_reproduction/vendor/LICENSE).
-
----
-
-## Updated top-k results through seed 3
-
-The [top-k experiment README](<top k/README.md>) compares seeds 0–3, with [per-run results](<top k/results.csv>),
-[means and sample standard deviations](<top k/summary.csv>),
-[epoch histories](<top k/epoch_metrics.csv>) and
-[data provenance](<top k/results_provenance.json>). Dense has the highest mean IC
-and RankIC among these matched four-seed comparisons; no reliable top-k improvement
-is established. Seed 4 is excluded from this published snapshot.
-
-## Five-seed ranking and random-neighbor controls
-
-`run_five_seed_controls.py` runs width-256 CSI300 ranking-loss models (weight 0.1)
-for seeds 0–4, followed by five random-100 MSE controls with the same seeds.
-This fresh campaign reruns ranking seed 0 to keep complete artifacts together;
-it replaces that seed in the campaign rather than counting it twice. Each run
-uses the existing 40-epoch budget, MSE stopping threshold 0.95, chronological
-splits, preprocessing and test evaluator. The ranking objective is pairwise
-logistic loss, not a differentiable RankIC objective.
-
-```bash
-.venv/bin/python run_five_seed_controls.py --dry-run --output runs/five_seed_controls
-.venv/bin/python run_five_seed_controls.py --output runs/five_seed_controls
-```
-
-Use `--random-k 10 50 100` for five runs at each neighbor count. Default k=100
-matches the strongest preliminary top-k result. Random mode samples uniformly
-without replacement independently per target, time and head. Self is eligible,
-not forced, and counts within k. Training resamples each forward using a separate
-CPU RNG seeded by the run seed; its state is saved in checkpoints. Evaluation
-uses deterministic positional masks for each batch shape (the same mask across
-heads), independent of training duration. These are not fixed stock-identity
-neighbors; membership and filtering can change between dates. The control still
-computes dense logits, so no efficiency improvement is claimed.
-
-Generated `runs/` campaign directories are ignored: `plan.json`, `status.json`,
-per-run logs, checkpoints, data/source hashes, histories, daily predictions and
-`metrics.csv` are regenerated by the launcher. Completed runs are skipped when
-restarting the same plan; an interrupted individual training run must be moved
-aside before retrying because training does not support checkpoint resume.
-Smoke mode (`--smoke`) uses width 256 and five dates per split for one epoch,
-without test evaluation. The committed comparison includes all five completed
-weight-0.1 ranking seeds. Random-neighbor campaign completion and performance
-are not established by the launcher or this comparison snapshot.
-
-## Soft recency temporal experiment
-
-[temporal_attention/README.md](temporal_attention/README.md) documents an independent
-width-256 MASTER variant using a soft temporal key-age prior with a fixed
-four-observation half-life and the same eight-observation CSI300 inputs.
-`run_temporal_seeds.py` launches seeds 0–4, retaining the original MSE training
-protocol and dense inter-stock attention. The directory inventory, attribution,
-checks, exact commands and generated output descriptions are in its README.
-Five completed seeds (0–4) have mean test RankIC 0.0682, compared with 0.0681
-for the three-seed canonical dense reproduction. This small descriptive difference
-does not establish an improvement; see the completed comparison for seed variability.
 
 ---
 
